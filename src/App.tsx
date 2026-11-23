@@ -189,8 +189,8 @@ function AppLayout() {
 						{error && (
 							<section>
 								<p className="auth-error" role="alert">
-									Napredka ni bilo mogoče osvežiti. Prikazani so
-									zadnji naloženi podatki.
+									Napredka ni bilo mogoče osvežiti. Prikazani
+									so zadnji naloženi podatki.
 								</p>
 								<button
 									data-ui-sound
