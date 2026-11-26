@@ -1,14 +1,4 @@
-import type { GameResults, LessonStars } from "./game";
-
-export type LessonProgress =
-	| { stars: 0; completedAt?: never; games: GameResults }
-	| { stars: LessonStars; completedAt: string; games?: GameResults };
-
-export function isLessonCompleted(
-	progress: LessonProgress | undefined,
-): boolean {
-	return progress !== undefined && progress.stars > 0;
-}
+import type { MissionProgress, ReviewEntry, Streak } from "./progress";
 
 // Shranjeno v users/{uid}
 export interface UserProfile {
@@ -30,16 +20,16 @@ export interface ShopState {
 export interface User extends UserProfile, ShopState {
 	id: string;
 	email: string;
-	lessonProgress: Record<string, LessonProgress>;
+	streak: Streak;
+	missionProgress: Record<string, MissionProgress>;
+	review: Record<string, ReviewEntry>;
 }
 
-export function getTotalStars(user: Pick<User, "lessonProgress">): number {
-	return Object.values(user.lessonProgress).reduce(
-		(sum, progress) => sum + progress.stars,
-		0,
-	);
-}
-
-export function getCompletedCount(user: User): number {
-	return Object.values(user.lessonProgress).filter(isLessonCompleted).length;
+// Število zaključenih misij (completedAt je nastavljen enkrat, ob zaključku)
+export function getCompletedMissionCount(
+	user: Pick<User, "missionProgress">,
+): number {
+	return Object.values(user.missionProgress).filter(
+		(progress) => progress.completedAt !== undefined,
+	).length;
 }

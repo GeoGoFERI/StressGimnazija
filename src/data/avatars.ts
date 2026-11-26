@@ -23,42 +23,48 @@ export interface Avatar {
 	id: string;
 	name: string;
 	image: string;
-	requiredStars: number;
+	requiredMissions: number; // število zaključenih misij (0–12)
 }
 
 export const AVATARS: Avatar[] = [
-	{ id: "owl", name: "Owl", image: owl, requiredStars: 0 },
-	{ id: "dog", name: "Dog", image: dog, requiredStars: 0 },
-	{ id: "cat", name: "Cat", image: cat, requiredStars: 0 },
-	{ id: "rabbit", name: "Rabbit", image: rabbit, requiredStars: 0 },
-	{ id: "frog", name: "Frog", image: frog, requiredStars: 2 },
-	{ id: "fox", name: "Fox", image: fox, requiredStars: 3 },
-	{ id: "panda", name: "Panda", image: panda, requiredStars: 4 },
-	{ id: "lion", name: "Lion", image: lion, requiredStars: 5 },
-	{ id: "chick", name: "Chick", image: chick, requiredStars: 6 },
-	{ id: "koala", name: "Koala", image: koala, requiredStars: 7 },
-	{ id: "otter", name: "Otter", image: otter, requiredStars: 8 },
-	{ id: "bat", name: "Bat", image: bat, requiredStars: 10 },
-	{ id: "parrot", name: "Parrot", image: parrot, requiredStars: 12 },
+	{ id: "owl", name: "Owl", image: owl, requiredMissions: 0 },
+	{ id: "dog", name: "Dog", image: dog, requiredMissions: 0 },
+	{ id: "cat", name: "Cat", image: cat, requiredMissions: 0 },
+	{ id: "rabbit", name: "Rabbit", image: rabbit, requiredMissions: 0 },
+	{ id: "frog", name: "Frog", image: frog, requiredMissions: 1 },
+	{ id: "fox", name: "Fox", image: fox, requiredMissions: 1 },
+	{ id: "panda", name: "Panda", image: panda, requiredMissions: 2 },
+	{ id: "lion", name: "Lion", image: lion, requiredMissions: 2 },
+	{ id: "chick", name: "Chick", image: chick, requiredMissions: 3 },
+	{ id: "koala", name: "Koala", image: koala, requiredMissions: 3 },
+	{ id: "otter", name: "Otter", image: otter, requiredMissions: 4 },
+	{ id: "bat", name: "Bat", image: bat, requiredMissions: 5 },
+	{ id: "parrot", name: "Parrot", image: parrot, requiredMissions: 6 },
 	{
 		id: "jellyfish",
 		name: "Jellyfish",
 		image: jellyfish,
-		requiredStars: 14,
+		requiredMissions: 7,
 	},
-	{ id: "peacock", name: "Peacock", image: peacock, requiredStars: 17 },
-	{ id: "orca", name: "Orca", image: orca, requiredStars: 20 },
-	{ id: "trex", name: "T-rex", image: trex, requiredStars: 23 },
-	{ id: "dragon", name: "Dragon", image: dragon, requiredStars: 26 },
-	{ id: "unicorn", name: "Unicorn", image: unicorn, requiredStars: 30 },
+	{ id: "peacock", name: "Peacock", image: peacock, requiredMissions: 8 },
+	{ id: "orca", name: "Orca", image: orca, requiredMissions: 9 },
+	{ id: "trex", name: "T-rex", image: trex, requiredMissions: 10 },
+	{ id: "dragon", name: "Dragon", image: dragon, requiredMissions: 11 },
+	{ id: "unicorn", name: "Unicorn", image: unicorn, requiredMissions: 12 },
 ];
 
-export function isAvatarUnlocked(avatar: Avatar, totalStars: number): boolean {
-	return totalStars >= avatar.requiredStars;
+export function isAvatarUnlocked(
+	avatar: Avatar,
+	completedMissions: number,
+): boolean {
+	return completedMissions >= avatar.requiredMissions;
 }
 
-export function getMissingStars(avatar: Avatar, totalStars: number): number {
-	return Math.max(0, avatar.requiredStars - totalStars);
+export function getMissingMissions(
+	avatar: Avatar,
+	completedMissions: number,
+): number {
+	return Math.max(0, avatar.requiredMissions - completedMissions);
 }
 
 // Poišče avatar po id-ju. Če ga ni, vrne sovo.
