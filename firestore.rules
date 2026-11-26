@@ -5,88 +5,77 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == userId;
     }
 
-    function isCount(value) {
-      return value is int && value >= 0 && value <= 9007199254740991;
+    // Rezultat koraka: natanko accuracy (0–1), items (1–200) in at (časovni žig)
+    function validStep(step) {
+      return step is map
+        && step.keys().hasOnly(['accuracy', 'items', 'at'])
+        && step.keys().hasAll(['accuracy', 'items', 'at'])
+        && step.accuracy is number && step.accuracy >= 0 && step.accuracy <= 1
+        && step.items is int && step.items >= 1 && step.items <= 200
+        && step.at is timestamp;
     }
 
-    function validGame(game, kind) {
-      return game is map
-        && game.keys().hasOnly(['gameType', 'totalItems', 'rawIncorrectSubmissions', 'firstAttemptErrorItems', 'memoryMismatches', 'firstTryCorrect'])
-        && game.gameType == kind
-        && isCount(game.totalItems) && game.totalItems > 0
-        && isCount(game.rawIncorrectSubmissions)
-        && isCount(game.firstAttemptErrorItems)
-        && isCount(game.memoryMismatches)
-        && (kind == 'memory'
-          ? game.firstTryCorrect == null && game.rawIncorrectSubmissions == 0 && game.firstAttemptErrorItems == 0
-          : isCount(game.firstTryCorrect)
-            && game.firstTryCorrect <= game.totalItems
-            && game.firstAttemptErrorItems == game.totalItems - game.firstTryCorrect
-            && game.rawIncorrectSubmissions >= game.firstAttemptErrorItems
-            && (game.firstAttemptErrorItems > 0 || game.rawIncorrectSubmissions == 0)
-            && game.memoryMismatches == 0);
+    // Ključi korakov so kratke besede iz malih črk (beri, vaja, klepet …)
+    function validStepKeys(steps) {
+      return steps.keys().toSet().size() == steps.keys().size()
+        && steps.keys().join(',').matches('^([a-z]{3,10})(,[a-z]{3,10})*$');
     }
 
-    function validGames(games, oldGames) {
-      return games is map && games.size() > 0
-        && games.keys().hasOnly(['memory', 'matching', 'grammar', 'listening'])
-        && (!('memory' in games) || games.memory == oldGames.get('memory', null) || validGame(games.memory, 'memory'))
-        && (!('matching' in games) || games.matching == oldGames.get('matching', null) || validGame(games.matching, 'matching'))
-        && (!('grammar' in games) || games.grammar == oldGames.get('grammar', null) || validGame(games.grammar, 'grammar'))
-        && (!('listening' in games) || games.listening == oldGames.get('listening', null) || validGame(games.listening, 'listening'));
+    // Pravila ne morejo zanko, zato preverimo vsak mogoč korak posebej
+    function validStepIfPresent(steps, key) {
+      return !(key in steps) || validStep(steps[key]);
     }
 
-    function earnedStars(games) {
-      let ready = games.keys().hasAll(['memory', 'matching', 'grammar', 'listening']);
-      let accuracy = ready
-        ? (1.0 * games.matching.firstTryCorrect / games.matching.totalItems
-          + 1.0 * games.grammar.firstTryCorrect / games.grammar.totalItems
-          + 1.0 * games.listening.firstTryCorrect / games.listening.totalItems) / 3
-        : 0.0;
-      let roundingTolerance = 0.0000000000000002;
-      return !ready ? 0
-        : accuracy >= 0.9 - roundingTolerance ? 3
-        : accuracy >= 0.7 - roundingTolerance ? 2 : 1;
+    function knownStepKeys() {
+      return ['beri', 'poslusaj', 'fraze', 'vaja', 'posreduj', 'pisi', 'klepet'];
     }
 
-    function validProgress(data, oldStars, oldGames) {
-      let earned = earnedStars(data.games);
-      return data.keys().hasOnly(['stars', 'games', 'completedAt'])
-        && data.keys().hasAll(['stars', 'games'])
-        && validGames(data.games, oldGames)
-        && data.stars is int && data.stars >= 0 && data.stars <= 3
-        && data.stars == (earned > oldStars ? earned : oldStars)
-        && (data.stars == 0
-          ? !('completedAt' in data)
-          : data.keys().hasAll(['completedAt'])
-            && (data.completedAt is timestamp || data.completedAt is string));
+    function validMission(data) {
+      return data.keys().hasOnly(['steps', 'completedAt'])
+        && data.keys().hasAll(['steps'])
+        && data.steps is map
+        && data.steps.size() > 0
+        && data.steps.keys().hasOnly(knownStepKeys())
+        && validStepKeys(data.steps)
+        && validStepIfPresent(data.steps, 'beri')
+        && validStepIfPresent(data.steps, 'poslusaj')
+        && validStepIfPresent(data.steps, 'fraze')
+        && validStepIfPresent(data.steps, 'vaja')
+        && validStepIfPresent(data.steps, 'posreduj')
+        && validStepIfPresent(data.steps, 'pisi')
+        && validStepIfPresent(data.steps, 'klepet')
+        && (!('completedAt' in data) || data.completedAt is timestamp);
     }
 
-    function keepsGame(before, after, kind) {
-      let previous = before.get(kind, null);
-      let next = after.get(kind, null);
-      return previous == null || previous == next
-        || (next != null && kind != 'memory'
-          && 1.0 * next.firstTryCorrect / next.totalItems
-            > 1.0 * previous.firstTryCorrect / previous.totalItems);
+    // Shranjen korak ostane ali se izboljša, nikoli ne izgine ali poslabša
+    function keepsStep(before, after, key) {
+      return !(key in before)
+        || (key in after
+          && (after[key] == before[key]
+            || after[key].accuracy >= before[key].accuracy));
     }
 
-    function keepsGames(before, after) {
-      return keepsGame(before, after, 'memory')
-        && keepsGame(before, after, 'matching')
-        && keepsGame(before, after, 'grammar')
-        && keepsGame(before, after, 'listening');
+    function keepsSteps(before, after) {
+      return keepsStep(before, after, 'beri')
+        && keepsStep(before, after, 'poslusaj')
+        && keepsStep(before, after, 'fraze')
+        && keepsStep(before, after, 'vaja')
+        && keepsStep(before, after, 'posreduj')
+        && keepsStep(before, after, 'pisi')
+        && keepsStep(before, after, 'klepet');
     }
 
-    function validUpdate() {
-      let before = resource.data;
-      let after = request.resource.data;
-      let oldGames = before.get('games', {});
-      return validProgress(after, before.stars, oldGames)
-        && keepsGames(oldGames, after.games)
-        && (before.stars > 0
-          ? after.completedAt == before.completedAt
-          : after.stars == 0 || after.completedAt == request.time);
+    function keepsCompletion(before, after) {
+      return !('completedAt' in before)
+        || ('completedAt' in after && after.completedAt == before.completedAt);
+    }
+
+    function validReview(data) {
+      return data.keys().hasOnly(['box', 'due', 'lapses'])
+        && data.keys().hasAll(['box', 'due', 'lapses'])
+        && data.box is int && data.box >= 0 && data.box <= 4
+        && data.due is string && data.due.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.lapses is int && data.lapses >= 0;
     }
 
     match /users/{userId} {
@@ -97,14 +86,22 @@ service cloud.firestore {
         allow update, delete: if false;
       }
 
-      match /progress/{lessonId} {
+      match /missions/{missionId} {
         allow read: if isOwner(userId);
-        allow create: if isOwner(userId)
-          && validProgress(request.resource.data, 0, {})
-          && (request.resource.data.stars == 0 || request.resource.data.completedAt == request.time);
-        allow update: if isOwner(userId) && validUpdate();
+        allow create: if isOwner(userId) && validMission(request.resource.data);
+        allow update: if isOwner(userId)
+          && validMission(request.resource.data)
+          && keepsSteps(resource.data.steps, request.resource.data.steps)
+          && keepsCompletion(resource.data, request.resource.data);
         allow delete: if false;
       }
+
+      match /review/{phraseId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validReview(request.resource.data);
+      }
+
+      // Vse ostalo (tudi stara zbirka progress) ni dovoljeno, ker ni pravila
     }
   }
 }

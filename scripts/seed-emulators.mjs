@@ -48,6 +48,7 @@ try {
 			lastName: "User",
 			displayName: "Test User",
 			avatar: "owl",
+			streak: { count: 0, lastDay: "" },
 			createdAt: serverTimestamp(),
 		});
 	}
