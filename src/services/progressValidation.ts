@@ -1,21 +1,13 @@
 import { Timestamp } from "firebase/firestore";
-import type { GameResult, GameResults, GameType } from "../models/game";
-import type { LessonProgress } from "../models/user";
+import type {
+	MissionProgress,
+	ReviewEntry,
+	StepResult,
+	Streak,
+} from "../models/progress";
 
-const GAME_TYPES: readonly GameType[] = [
-	"memory",
-	"matching",
-	"grammar",
-	"listening",
-];
-const RESULT_KEYS = [
-	"gameType",
-	"totalItems",
-	"rawIncorrectSubmissions",
-	"firstAttemptErrorItems",
-	"memoryMismatches",
-	"firstTryCorrect",
-];
+export const STEP_KEY_PATTERN = /^[a-z]{3,10}$/;
+const DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -27,113 +19,74 @@ function isCount(value: unknown): value is number {
 	);
 }
 
-export function parseGameResult(value: unknown): GameResult {
+function parseTime(value: unknown): number {
+	if (value instanceof Timestamp) return value.toMillis();
+	// serverTimestamp() je pred potrditvijo strežnika lahko null
+	if (value === null) return Date.now();
+	throw new Error("Invalid timestamp.");
+}
+
+export function parseStepResult(value: unknown): StepResult {
 	if (
 		!isRecord(value) ||
-		Object.keys(value).length !== RESULT_KEYS.length ||
-		!RESULT_KEYS.every((key) => Object.hasOwn(value, key)) ||
-		!GAME_TYPES.includes(value.gameType as GameType) ||
-		!isCount(value.totalItems) ||
-		value.totalItems === 0 ||
-		!isCount(value.rawIncorrectSubmissions) ||
-		!isCount(value.firstAttemptErrorItems) ||
-		!isCount(value.memoryMismatches)
+		typeof value.accuracy !== "number" ||
+		!(value.accuracy >= 0 && value.accuracy <= 1) ||
+		!isCount(value.items) ||
+		value.items < 1 ||
+		value.items > 200
 	) {
-		throw new Error("Invalid finished game result.");
-	}
-	if (value.gameType === "memory") {
-		if (
-			value.firstTryCorrect !== null ||
-			value.rawIncorrectSubmissions !== 0 ||
-			value.firstAttemptErrorItems !== 0
-		) {
-			throw new Error(
-				"Memory cannot contain language errors or accuracy.",
-			);
-		}
-		return {
-			gameType: "memory",
-			totalItems: value.totalItems,
-			rawIncorrectSubmissions: 0,
-			firstAttemptErrorItems: 0,
-			memoryMismatches: value.memoryMismatches,
-			firstTryCorrect: null,
-		};
-	}
-	if (
-		!isCount(value.firstTryCorrect) ||
-		value.firstTryCorrect > value.totalItems ||
-		value.firstAttemptErrorItems !==
-			value.totalItems - value.firstTryCorrect ||
-		value.rawIncorrectSubmissions < value.firstAttemptErrorItems ||
-		(value.firstAttemptErrorItems === 0 &&
-			value.rawIncorrectSubmissions !== 0) ||
-		value.memoryMismatches !== 0
-	) {
-		throw new Error("Inconsistent finished game counts.");
+		throw new Error("Invalid step result.");
 	}
 	return {
-		gameType: value.gameType as Exclude<GameType, "memory">,
-		totalItems: value.totalItems,
-		firstTryCorrect: value.firstTryCorrect,
-		rawIncorrectSubmissions: value.rawIncorrectSubmissions,
-		firstAttemptErrorItems: value.firstAttemptErrorItems,
-		memoryMismatches: 0,
+		accuracy: value.accuracy,
+		items: value.items,
+		at: parseTime(value.at),
 	};
 }
 
-export function parseGameResults(value: unknown): GameResults {
-	if (!isRecord(value) || Object.keys(value).length === 0) {
-		throw new Error("Progress must contain finished games.");
-	}
-	const entries = Object.entries(value).map(([key, result]) => {
-		const parsed = parseGameResult(result);
-		if (parsed.gameType !== key)
-			throw new Error("Game result key mismatch.");
-		return [key, parsed];
-	});
-	return Object.fromEntries(entries) as GameResults;
-}
-
-function parseCompletionDate(value: unknown): string {
-	if (value instanceof Timestamp) return value.toDate().toISOString();
-	if (
-		typeof value === "string" &&
-		/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/.test(value) &&
-		Number.isFinite(Date.parse(value)) &&
-		new Date(value).toISOString().slice(0, 19) === value.slice(0, 19)
-	) {
-		return value;
-	}
-	throw new Error("Invalid lesson completion timestamp.");
-}
-
-export function parseLessonProgress(value: unknown): LessonProgress {
+export function parseMissionProgress(value: unknown): MissionProgress {
 	if (
 		!isRecord(value) ||
 		Object.keys(value).some(
-			(key) => !["stars", "games", "completedAt"].includes(key),
+			(key) => !["steps", "completedAt"].includes(key),
 		) ||
-		!isCount(value.stars) ||
-		value.stars > 3
+		!isRecord(value.steps)
 	) {
-		throw new Error("Invalid lesson progress.");
+		throw new Error("Invalid mission progress.");
 	}
-	const games = Object.hasOwn(value, "games")
-		? parseGameResults(value.games)
-		: undefined;
-	if (value.stars === 0) {
-		if (!games || Object.hasOwn(value, "completedAt")) {
-			throw new Error(
-				"Partial lessons require games and no completion timestamp.",
-			);
-		}
-		return { stars: 0, games };
+	const steps: MissionProgress["steps"] = {};
+	for (const [key, result] of Object.entries(value.steps)) {
+		if (!STEP_KEY_PATTERN.test(key)) throw new Error("Invalid step key.");
+		steps[key] = parseStepResult(result);
 	}
-	const completedAt = parseCompletionDate(value.completedAt);
-	return {
-		stars: value.stars as 1 | 2 | 3,
-		completedAt,
-		...(games ? { games } : {}),
-	};
+	return value.completedAt === undefined
+		? { steps }
+		: { steps, completedAt: parseTime(value.completedAt) };
+}
+
+export function parseReviewEntry(value: unknown): ReviewEntry {
+	if (
+		!isRecord(value) ||
+		!isCount(value.box) ||
+		value.box > 4 ||
+		typeof value.due !== "string" ||
+		!DAY_PATTERN.test(value.due) ||
+		!isCount(value.lapses)
+	) {
+		throw new Error("Invalid review entry.");
+	}
+	return { box: value.box, due: value.due, lapses: value.lapses };
+}
+
+// Neveljaven ali manjkajoč niz obravnavamo kot prazen
+export function parseStreak(value: unknown): Streak {
+	if (
+		isRecord(value) &&
+		isCount(value.count) &&
+		typeof value.lastDay === "string" &&
+		(value.lastDay === "" || DAY_PATTERN.test(value.lastDay))
+	) {
+		return { count: value.count, lastDay: value.lastDay };
+	}
+	return { count: 0, lastDay: "" };
 }
