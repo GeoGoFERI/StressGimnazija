@@ -1,24 +1,25 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { GameResult } from "../models/game";
-import type { SaveGameResult } from "../services/progress";
+import type { SaveStepResult, StepAttempt } from "../services/progress";
 
-interface GameSaveState {
+interface StepSaveState {
 	status: "idle" | "saving" | "saved" | "error";
-	savedResult: SaveGameResult | null;
+	savedResult: SaveStepResult | null;
 	error: unknown;
 }
 
-export function useGameResultSave(
-	initialResult: GameResult,
-	initialSaveResult: (
-		attempt: GameResult,
+// Shrani rezultat koraka natanko enkrat; ponovni poskus uporabi isti attemptId,
+// zato se školjke ne podvojijo.
+export function useStepSave(
+	initialAttempt: StepAttempt,
+	initialSave: (
+		attempt: StepAttempt,
 		attemptId: string,
-	) => Promise<SaveGameResult>,
+	) => Promise<SaveStepResult>,
 ) {
-	const [attemptResult] = useState<GameResult>(() => ({ ...initialResult }));
-	const [saveAttempt] = useState(() => initialSaveResult);
+	const [attempt] = useState<StepAttempt>(() => ({ ...initialAttempt }));
+	const [saveAttempt] = useState(() => initialSave);
 	const [attemptId] = useState(() => crypto.randomUUID());
-	const [state, setState] = useState<GameSaveState>({
+	const [state, setState] = useState<StepSaveState>({
 		status: "idle",
 		savedResult: null,
 		error: null,
@@ -39,7 +40,7 @@ export function useGameResultSave(
 		if (pendingSave.current) return pendingSave.current;
 
 		pendingSave.current = Promise.resolve()
-			.then(() => saveAttempt(attemptResult, attemptId))
+			.then(() => saveAttempt(attempt, attemptId))
 			.then(
 				(savedResult) => {
 					isSaved.current = true;
@@ -58,7 +59,7 @@ export function useGameResultSave(
 			});
 		setState({ status: "saving", savedResult: null, error: null });
 		return pendingSave.current;
-	}, [attemptResult, attemptId, saveAttempt]);
+	}, [attempt, attemptId, saveAttempt]);
 
-	return { ...state, attemptResult, save, retry: save };
+	return { ...state, attempt, save, retry: save };
 }

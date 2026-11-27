@@ -9,9 +9,13 @@ import {
 import type { User as AuthUser } from "firebase/auth";
 import { loadUser } from "../auth/auth";
 import { db } from "../firebase";
-import type { GameResult } from "../models/game";
 import type { User } from "../models/user";
-import { saveFinishedGame } from "../services/progress";
+import {
+	saveReviewSession,
+	saveStepResult,
+	type ReviewAnswer,
+	type StepAttempt,
+} from "../services/progress";
 import { ProgressContext } from "../hooks/useProgress";
 
 interface ProgressProviderProps {
@@ -73,20 +77,42 @@ function AccountProgressProvider({
 		};
 	}, [refresh]);
 
-	const saveGame = useCallback(
+	const saveStep = useCallback(
 		async (
-			lessonId: string,
-			result: GameResult,
+			missionId: string,
+			stepId: string,
+			attempt: StepAttempt,
 			attemptId: string = crypto.randomUUID(),
 		) => {
 			if (!isMounted.current) {
 				throw new Error("This account session has ended.");
 			}
-			const savedResult = await saveFinishedGame(
+			const savedResult = await saveStepResult(
 				db,
 				authUser.uid,
-				lessonId,
-				result,
+				missionId,
+				stepId,
+				attempt,
+				attemptId,
+			);
+			if (isMounted.current) await refresh();
+			return savedResult;
+		},
+		[authUser.uid, refresh],
+	);
+
+	const saveReview = useCallback(
+		async (
+			answers: ReviewAnswer[],
+			attemptId: string = crypto.randomUUID(),
+		) => {
+			if (!isMounted.current) {
+				throw new Error("This account session has ended.");
+			}
+			const savedResult = await saveReviewSession(
+				db,
+				authUser.uid,
+				answers,
 				attemptId,
 			);
 			if (isMounted.current) await refresh();
@@ -96,8 +122,8 @@ function AccountProgressProvider({
 	);
 
 	const value = useMemo(
-		() => ({ ...state, refresh, saveGame }),
-		[state, refresh, saveGame],
+		() => ({ ...state, refresh, saveStep, saveReview }),
+		[state, refresh, saveStep, saveReview],
 	);
 	return <ProgressContext value={value}>{children}</ProgressContext>;
 }
