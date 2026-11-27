@@ -243,3 +243,27 @@ export function getMissionMinutes(mission: Mission): number {
 		.filter((step) => !step.optional)
 		.reduce((sum, step) => sum + step.minutes, 0);
 }
+
+export type StepStatus = "done" | "current" | "open" | "locked";
+
+// Korak se odklene, ko so opravljeni vsi prejšnji obvezni koraki.
+// "current" je prvi odklenjen, še neopravljen korak.
+export function getStepStatuses(
+	mission: Mission,
+	progress: MissionProgress | undefined,
+	unlockAll = false,
+): { step: MissionStep; status: StepStatus }[] {
+	let requiredOpen = false;
+	let currentTaken = false;
+	return mission.steps.map((step) => {
+		const done = progress?.steps[step.id] !== undefined;
+		let status: StepStatus;
+		if (done) status = "done";
+		else if (requiredOpen && !unlockAll) status = "locked";
+		else if (!currentTaken) status = "current";
+		else status = "open";
+		if (status === "current") currentTaken = true;
+		if (!done && !step.optional) requiredOpen = true;
+		return { step, status };
+	});
+}

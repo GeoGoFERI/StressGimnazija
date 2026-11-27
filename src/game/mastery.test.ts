@@ -8,6 +8,7 @@ import {
 	getMaturaPrediction,
 	getMissionProgression,
 	getNextStep,
+	getStepStatuses,
 	getStrandLevel,
 	getStrandLevels,
 	getWeakestStrand,
@@ -230,5 +231,31 @@ describe("findStepForStrand", () => {
 			step: { id: "posreduj" },
 		});
 		expect(findStepForStrand(missions, progress, "sprejemanje")).toBeNull();
+	});
+});
+
+describe("getStepStatuses", () => {
+	it("odklepa korake po vrsti", () => {
+		const statuses = (p?: MissionProgress, all = false) =>
+			getStepStatuses(missions[0], p, all).map((e) => e.status);
+		expect(statuses()).toEqual(["current", "locked", "locked", "locked"]);
+		expect(statuses(done(1, "beri"))).toEqual([
+			"done",
+			"current",
+			"locked",
+			"locked",
+		]);
+		expect(statuses(done(1, "beri", "fraze", "posreduj"))).toEqual([
+			"done",
+			"done",
+			"done",
+			"current",
+		]);
+		expect(statuses(undefined, true)).toEqual([
+			"current",
+			"open",
+			"open",
+			"open",
+		]);
 	});
 });

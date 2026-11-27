@@ -1,8 +1,7 @@
 import type {
-	GameResult,
 	GameSessionAction,
 	GameSessionInput,
-	GameType,
+	TaskResult,
 } from "../models/game";
 
 interface SessionItem {
@@ -12,10 +11,9 @@ interface SessionItem {
 }
 
 export interface GameSessionState {
-	readonly gameType: GameType;
+	readonly taskType: string;
 	readonly items: readonly SessionItem[];
 	readonly rawIncorrectSubmissions: number;
-	readonly memoryMismatches: number;
 }
 
 export function createGameSession(input: GameSessionInput): GameSessionState {
@@ -27,51 +25,38 @@ export function createGameSession(input: GameSessionInput): GameSessionState {
 		throw new Error("A session requires nonempty, unique item IDs.");
 	}
 	return {
-		gameType: input.gameType,
+		taskType: input.taskType,
 		items: input.itemIds.map((id) => ({
 			id,
 			resolved: false,
 			hadError: false,
 		})),
 		rawIncorrectSubmissions: 0,
-		memoryMismatches: 0,
 	};
 }
 
+// Postavka je rešena šele s pravilnim odgovorom; vsaka napaka pred tem
+// pomeni, da ni bila pravilna v prvem poskusu.
 export function gameSessionReducer(
 	state: GameSessionState,
 	action: GameSessionAction,
 ): GameSessionState {
 	if (state.items.every((item) => item.resolved)) return state;
-
-	if (action.type === "memory-mismatch") {
-		return state.gameType === "memory"
-			? { ...state, memoryMismatches: state.memoryMismatches + 1 }
-			: state;
-	}
-	if (state.gameType === "memory" && action.type !== "resolve-pair") {
-		return state;
-	}
-	if (state.gameType !== "memory" && action.type !== "answer") {
-		return state;
-	}
 	const target = state.items.find((item) => item.id === action.itemId);
 	if (!target || target.resolved) return state;
-
-	const correct = action.type === "resolve-pair" || action.correct;
 	return {
 		...state,
 		items: state.items.map((item) =>
 			item === target
 				? {
 						...item,
-						resolved: correct,
-						hadError: item.hadError || !correct,
+						resolved: action.correct,
+						hadError: item.hadError || !action.correct,
 					}
 				: item,
 		),
 		rawIncorrectSubmissions:
-			state.rawIncorrectSubmissions + (correct ? 0 : 1),
+			state.rawIncorrectSubmissions + (action.correct ? 0 : 1),
 	};
 }
 
@@ -85,23 +70,28 @@ export function getSessionSummary(state: GameSessionState) {
 		(item) => item.resolved && !item.hadError,
 	).length;
 	const isComplete = totalCount > 0 && resolvedCount === totalCount;
-	const counts = {
+	const result: TaskResult = {
+		taskType: state.taskType,
 		totalItems: totalCount,
+		firstTryCorrect,
 		rawIncorrectSubmissions: state.rawIncorrectSubmissions,
 		firstAttemptErrorItems,
-		memoryMismatches: state.memoryMismatches,
 	};
-	const attempt: GameResult =
-		state.gameType === "memory"
-			? { ...counts, gameType: state.gameType, firstTryCorrect: null }
-			: { ...counts, gameType: state.gameType, firstTryCorrect };
 	return {
 		resolvedCount,
 		totalCount,
 		progress: totalCount === 0 ? 0 : resolvedCount / totalCount,
 		isComplete,
-		...counts,
-		firstTryCorrect: attempt.firstTryCorrect,
-		result: isComplete ? attempt : null,
+		firstTryCorrect,
+		erroredItemIds: state.items
+			.filter((item) => item.hadError)
+			.map((item) => item.id),
+		result: isComplete ? result : null,
 	};
+}
+
+export function getAccuracy(result: TaskResult): number {
+	return result.totalItems === 0
+		? 0
+		: result.firstTryCorrect / result.totalItems;
 }
