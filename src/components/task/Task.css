@@ -1,0 +1,390 @@
+/* Skupni slogi za vse naloge v misiji */
+.task {
+	box-sizing: border-box;
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 14px 16px 32px;
+	color: var(--ink);
+}
+
+.task button:focus-visible,
+.task input:focus-visible,
+.task textarea:focus-visible,
+.task a:focus-visible,
+.task label:has(input:focus-visible) {
+	outline: 3px solid var(--sea);
+	outline-offset: 3px;
+}
+
+/* ---------- Glava ---------- */
+.task-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.task-header__back {
+	flex-shrink: 0;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--paper);
+	color: var(--ink);
+	cursor: pointer;
+}
+
+.task-header__main {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.task-header__title {
+	margin: 0;
+	color: var(--muted);
+	font-size: 15px;
+	font-weight: 400;
+}
+
+.task-header__progress {
+	height: 6px;
+	border-radius: 99px;
+	background: var(--line);
+	overflow: hidden;
+}
+
+.task-header__bar {
+	height: 100%;
+	background: var(--sea);
+	transition: width 0.3s ease;
+}
+
+/* ---------- Kartice in gumbi ---------- */
+.task-card {
+	box-sizing: border-box;
+	padding: 16px 18px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--paper);
+}
+
+.task-card + .task-card {
+	margin-top: 14px;
+}
+
+.task-card__label {
+	margin: 0 0 8px;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.task-primary,
+.task-secondary {
+	box-sizing: border-box;
+	min-height: 54px;
+	padding: 12px 20px;
+	border-radius: 14px;
+	font-size: 17px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.task-primary {
+	border: none;
+	background: var(--sea);
+	color: #ffffff;
+}
+
+.task-primary:disabled {
+	background: var(--line);
+	color: var(--muted);
+	cursor: not-allowed;
+}
+
+.task-secondary {
+	border: 1px solid var(--line);
+	background: var(--paper);
+	color: var(--ink);
+}
+
+.task-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 18px;
+}
+
+.task-actions--split {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.task-hint {
+	margin: 8px 0 0;
+	color: var(--muted);
+	font-size: 15px;
+	text-align: center;
+}
+
+/* ---------- Povratna informacija ---------- */
+.task-feedback {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 12px;
+	padding: 12px 14px;
+	border-radius: 14px;
+	font-size: 15px;
+	line-height: 1.45;
+}
+
+.task-feedback--correct {
+	background: var(--leaf-soft);
+}
+
+.task-feedback--wrong {
+	background: var(--berry-soft);
+}
+
+.task-verdict {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 700;
+}
+
+.task-feedback--correct .task-verdict {
+	color: #1e6e30;
+}
+
+.task-feedback--wrong .task-verdict {
+	color: #9c2148;
+}
+
+/* ---------- Vprašanja z izbiro ---------- */
+.choice-list {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.choice {
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--paper);
+}
+
+/* legend plava, da ostane znotraj okvirja kartice */
+.choice__prompt {
+	float: left;
+	width: 100%;
+	padding: 0;
+	margin-bottom: 10px;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.choice__number {
+	color: var(--muted);
+	margin-right: 6px;
+}
+
+.choice__options {
+	clear: both;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* True / False / Not given kot segmentiran gumb */
+.choice__options--segmented {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.choice__option {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 10px 12px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--paper);
+	font-size: 16px;
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+.choice__options--segmented .choice__option {
+	justify-content: center;
+	text-align: center;
+	padding: 8px 6px;
+	font-size: 15px;
+}
+
+.choice__option input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.choice__option:has(input:checked) {
+	border: 2px solid var(--sea);
+	background: var(--sea-soft);
+	padding: 9px 11px;
+}
+
+.choice__options--segmented .choice__option:has(input:checked) {
+	padding: 7px 5px;
+}
+
+.choice__option--correct,
+.choice__option--correct:has(input:checked) {
+	border: 2px solid var(--leaf);
+	background: var(--leaf-soft);
+}
+
+.choice__option--wrong,
+.choice__option--wrong:has(input:checked) {
+	border: 2px solid var(--berry);
+	background: var(--berry-soft);
+}
+
+.choice__option:has(input:disabled) {
+	cursor: default;
+}
+
+.choice__mark {
+	flex-shrink: 0;
+	font-weight: 700;
+}
+
+/* ---------- Rezultat koraka ---------- */
+.step-result {
+	box-sizing: border-box;
+	max-width: 440px;
+	margin: 24px auto;
+	padding: 26px 22px;
+	border: 1px solid var(--line);
+	border-radius: 20px;
+	background: var(--paper);
+	text-align: center;
+}
+
+.step-result__eyebrow {
+	margin: 0;
+	color: var(--muted);
+}
+
+.step-result__title {
+	margin: 4px 0 14px;
+	font-size: 26px;
+}
+
+.step-result__accuracy {
+	margin: 0;
+	font-size: 56px;
+	font-weight: 700;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.step-result__score {
+	margin: 6px 0 0;
+	color: var(--muted);
+}
+
+.step-result__chips {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.step-result__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: var(--sun-soft);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.step-result__chip--review {
+	background: var(--sea-soft);
+}
+
+.step-result__complete {
+	margin: 16px 0 0;
+	padding: 12px;
+	border-radius: 14px;
+	background: var(--leaf-soft);
+	font-weight: 700;
+}
+
+.step-result__review {
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.step-result__tobi {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 16px;
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.step-result__status {
+	margin-top: 12px;
+	color: var(--muted);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.task *,
+	.task-header__bar {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+.task-actions .task-actions {
+	margin-top: 0;
+}
