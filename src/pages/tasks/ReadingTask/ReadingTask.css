@@ -1,0 +1,32 @@
+.reading-task__text {
+	font-size: 17px;
+	line-height: 1.6;
+}
+
+.reading-task__title {
+	margin: 0 0 8px;
+	font-size: 24px;
+	line-height: 1.2;
+}
+
+.reading-task__text p {
+	margin: 0 0 12px;
+}
+
+.reading-task__text p:last-child {
+	margin-bottom: 0;
+}
+
+.reading-task__text mark,
+.mediation-task__source mark {
+	padding: 0 2px;
+	border-radius: 4px;
+	background: var(--sun-soft);
+	color: var(--ink);
+	font-weight: 700;
+}
+
+.reading-task__questions {
+	margin: 22px 0 10px;
+	font-size: 20px;
+}

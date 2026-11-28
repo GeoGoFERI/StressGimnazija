@@ -1,0 +1,39 @@
+.mediation-task__reader {
+	display: inline-block;
+	margin: 0 0 8px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: var(--sun-soft);
+	font-size: 15px;
+}
+
+.mediation-task__intro {
+	margin: 0 0 12px;
+	color: var(--muted);
+	font-size: 16px;
+	line-height: 1.45;
+}
+
+.mediation-task__source {
+	font-size: 16px;
+	line-height: 1.55;
+}
+
+.mediation-task__source h2 {
+	margin: 0 0 8px;
+	font-size: 16px;
+	letter-spacing: 0.04em;
+}
+
+.mediation-task__source p {
+	margin: 0 0 10px;
+}
+
+.mediation-task__source p:last-child {
+	margin-bottom: 0;
+}
+
+.mediation-task__questions {
+	margin: 22px 0 10px;
+	font-size: 20px;
+}
