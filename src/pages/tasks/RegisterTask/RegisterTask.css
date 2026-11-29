@@ -1,0 +1,106 @@
+.register-task__title {
+	flex: 1;
+	margin: 0;
+	font-size: 20px;
+}
+
+.register-task__count {
+	color: var(--muted);
+	font-size: 15px;
+	font-variant-numeric: tabular-nums;
+}
+
+.register-task__bubble {
+	max-width: 85%;
+	margin: 0;
+	padding: 10px 14px;
+	border: 1px solid var(--line);
+	border-radius: 18px 18px 18px 4px;
+	background: var(--paper);
+	font-size: 17px;
+	line-height: 1.4;
+}
+
+.register-task__scale {
+	margin-top: 16px;
+}
+
+.register-task__who {
+	margin: 0 0 10px;
+	font-weight: 700;
+}
+
+.register-task__who b {
+	color: var(--night);
+}
+
+.register-task__bar {
+	position: relative;
+	height: 6px;
+	margin: 11px 0;
+	border-radius: 99px;
+	background: linear-gradient(90deg, var(--sun), var(--sea), var(--night));
+}
+
+.register-task__marker {
+	position: absolute;
+	top: -10px;
+	width: 26px;
+	height: 26px;
+	box-sizing: border-box;
+	border: 3px solid var(--night);
+	border-radius: 50%;
+	background: var(--paper);
+}
+
+.register-task__ends {
+	display: flex;
+	justify-content: space-between;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.register-task__question {
+	margin: 16px 0 8px;
+	font-size: 17px;
+}
+
+.register-task__options {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.register-task__option {
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 12px 14px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 15px;
+	line-height: 1.4;
+	text-align: left;
+	cursor: pointer;
+}
+
+.register-task__option:hover:not([aria-disabled="true"]) {
+	border-color: var(--sea);
+}
+
+.register-task__option[aria-disabled="true"] {
+	cursor: default;
+}
+
+.register-task__option--correct {
+	padding: 11px 13px;
+	border: 2px solid var(--leaf);
+	background: var(--leaf-soft);
+}
+
+.register-task__option--wrong {
+	padding: 11px 13px;
+	border: 2px solid var(--berry);
+	background: var(--berry-soft);
+}
