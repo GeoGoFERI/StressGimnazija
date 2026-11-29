@@ -1,0 +1,236 @@
+.mission {
+	box-sizing: border-box;
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 14px 16px 28px;
+}
+
+.mission button:focus-visible {
+	outline: 3px solid var(--sea);
+	outline-offset: 3px;
+}
+
+.mission__top {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.mission__count {
+	flex: 1;
+	margin: 0;
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.mission__hero {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 18px 18px 16px;
+	border-radius: 20px;
+	background: var(--night);
+	color: #ffffff;
+}
+
+.mission__theme {
+	margin: 0;
+	color: #c9dcee;
+	font-size: 14px;
+}
+
+.mission__title {
+	margin: 0;
+	font-size: 28px;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+}
+
+.mission__progress {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 15px;
+}
+
+.mission__progress span {
+	white-space: nowrap;
+}
+
+.mission__bar {
+	flex: 1;
+	height: 8px;
+	border-radius: 99px;
+	background: #3a6290;
+	overflow: hidden;
+}
+
+.mission__bar div {
+	height: 100%;
+	background: var(--sun);
+}
+
+/* ---------- Koraki ---------- */
+.mission__steps {
+	margin: 12px 0 0;
+	padding: 6px 14px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--paper);
+	list-style: none;
+}
+
+.mission__steps li + li {
+	border-top: 1px solid var(--bg);
+}
+
+.mission-step {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	min-height: 56px;
+	padding: 7px 0;
+	border: none;
+	background: none;
+	color: var(--ink);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.mission-step:disabled {
+	cursor: not-allowed;
+}
+
+.mission-step__dot {
+	flex-shrink: 0;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 32px;
+	height: 32px;
+	border: 2px solid var(--line);
+	border-radius: 50%;
+	color: var(--muted);
+	font-weight: 700;
+}
+
+.mission-step--done .mission-step__dot {
+	border: none;
+	background: var(--leaf);
+}
+
+.mission-step--current .mission-step__dot {
+	border: none;
+	background: var(--sea);
+	color: #ffffff;
+}
+
+.mission-step__text {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.mission-step__label {
+	font-weight: 700;
+}
+
+.mission-step__optional {
+	color: var(--muted);
+	font-weight: 400;
+	font-size: 14px;
+}
+
+.mission-step__description {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.mission-step__meta {
+	flex-shrink: 0;
+	color: var(--muted);
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
+.mission-step--done .mission-step__meta {
+	color: #1e6e30;
+	font-weight: 700;
+}
+
+.mission-step--current .mission-step__meta {
+	color: var(--sea);
+	font-weight: 700;
+}
+
+.mission-step--locked .mission-step__label,
+.mission-step--locked .mission-step__description {
+	opacity: 0.7;
+}
+
+.mission__bonus {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	box-sizing: border-box;
+	width: 100%;
+	margin-top: 12px;
+	padding: 12px 16px;
+	border: 1px dashed var(--sea);
+	border-radius: 18px;
+	background: var(--sea-soft);
+	color: var(--ink);
+	font: inherit;
+	font-weight: 700;
+	text-align: left;
+	cursor: pointer;
+}
+
+.mission__bonus-tag {
+	color: var(--night);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.mission__snippet {
+	margin-top: 14px;
+	padding: 14px 16px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--paper);
+}
+
+.mission__snippet h2 {
+	margin: 0 0 8px;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.mission__snippet p {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.45;
+}
+
+.mission__snippet mark {
+	padding: 0 2px;
+	background: var(--sun-soft);
+	color: var(--ink);
+}
+
+.mission__footer {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 20px;
+}
+
+.mission__continue {
+	flex: 1;
+}
