@@ -46,3 +46,23 @@ input {
 .app-layout__content {
 	flex: 1;
 }
+
+/* Oznaka ravni (B1 / B2 / C1) */
+.band-chip {
+	display: inline-block;
+	padding: 5px 10px;
+	border-radius: 999px;
+	background: var(--night);
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.band-chip--B1 {
+	background: var(--leaf);
+}
+
+.band-chip--C1 {
+	background: var(--berry);
+}

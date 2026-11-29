@@ -1,0 +1,187 @@
+.mission-map {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 24px;
+	box-sizing: border-box;
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 20px 16px 32px;
+	align-items: start;
+}
+
+.mission-map button:focus-visible,
+.mission-map a:focus-visible {
+	outline: 3px solid var(--sea);
+	outline-offset: 3px;
+}
+
+.mission-map__intro h1 {
+	margin: 0;
+	font-size: 28px;
+}
+
+.mission-map__intro p {
+	margin: 4px 0 0;
+	color: var(--muted);
+}
+
+/* ---------- Naslednja misija ---------- */
+.next-mission {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 16px;
+	padding: 18px;
+	border-radius: 20px;
+	background: var(--night);
+	color: #ffffff;
+}
+
+.next-mission__eyebrow {
+	margin: 0;
+	color: #c9dcee;
+	font-size: 14px;
+}
+
+.next-mission__title {
+	margin: 0;
+	font-size: 26px;
+	line-height: 1.15;
+}
+
+.next-mission__meta {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	font-size: 15px;
+}
+
+.next-mission__button {
+	min-height: 54px;
+	margin-top: 6px;
+	border: none;
+	border-radius: 14px;
+	background: var(--sun);
+	color: var(--ink);
+	font: inherit;
+	font-size: 17px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+/* ---------- Ravni in misije ---------- */
+.mission-band {
+	margin-top: 22px;
+}
+
+.mission-band__title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 10px;
+	font-size: 18px;
+}
+
+.mission-band__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mission-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 64px;
+	padding: 10px 14px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: var(--paper);
+	color: var(--ink);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.mission-row:hover:not(:disabled) {
+	border-color: var(--sea);
+}
+
+.mission-row:disabled {
+	cursor: not-allowed;
+	background: transparent;
+}
+
+.mission-row:disabled img {
+	filter: grayscale(1);
+	opacity: 0.6;
+}
+
+.mission-row--current {
+	border: 2px solid var(--sea);
+	padding: 9px 13px;
+}
+
+.mission-row__text {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.mission-row__title {
+	font-weight: 700;
+}
+
+.mission-row__theme {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.mission-row__status {
+	flex-shrink: 0;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.mission-row--done .mission-row__status {
+	color: #1e6e30;
+}
+
+/* ---------- Stranski stolpec ---------- */
+.mission-map__aside {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.mission-map__card {
+	padding: 16px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--paper);
+}
+
+.mission-map__done {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.mission-map__done p {
+	margin: 0;
+}
+
+@media (max-width: 860px) {
+	.mission-map {
+		grid-template-columns: 1fr;
+	}
+}
