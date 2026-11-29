@@ -15,11 +15,15 @@ import {
 import { AVATARS, isAvatarUnlocked } from "../data/avatars";
 import { auth, db } from "../firebase";
 import {
-	getTotalStars,
+	getCompletedMissionCount,
 	type User as AppUser,
 	type UserProfile,
 } from "../models/user";
-import { loadLessonProgress } from "../services/progress";
+import {
+	loadMissionProgress,
+	loadReview,
+	loadStreak,
+} from "../services/progress";
 import { loadShop } from "../services/shop";
 
 export async function ensureUserProfile(
@@ -57,15 +61,21 @@ export async function ensureUserProfile(
 
 export async function loadUser(user: User): Promise<AppUser> {
 	const profile = await ensureUserProfile(user);
-	const lessonProgress = await loadLessonProgress(db, user.uid);
-	const shop = await loadShop(user.uid);
+	const [missionProgress, review, streak, shop] = await Promise.all([
+		loadMissionProgress(db, user.uid),
+		loadReview(db, user.uid),
+		loadStreak(db, user.uid),
+		loadShop(user.uid),
+	]);
 
 	return {
 		...profile,
 		...shop,
 		id: user.uid,
 		email: user.email ?? "",
-		lessonProgress,
+		streak,
+		missionProgress,
+		review,
 	};
 }
 
@@ -87,10 +97,10 @@ export async function updateUser(user: User, profile: UserProfile) {
 	const current = await ensureUserProfile(user);
 
 	if (profile.avatar !== current.avatar) {
-		const lessonProgress = await loadLessonProgress(db, user.uid);
-		const totalStars = getTotalStars({ lessonProgress });
+		const missionProgress = await loadMissionProgress(db, user.uid);
+		const completed = getCompletedMissionCount({ missionProgress });
 		const avatar = AVATARS.find((a) => a.id === profile.avatar);
-		if (!avatar || !isAvatarUnlocked(avatar, totalStars)) {
+		if (!avatar || !isAvatarUnlocked(avatar, completed)) {
 			throw new Error("avatar-locked");
 		}
 	}

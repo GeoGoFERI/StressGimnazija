@@ -2,7 +2,7 @@ import { useState, type SubmitEvent } from "react";
 import { getAuthErrorMessage } from "../../auth/auth";
 import { AVATARS } from "../../data/avatars";
 
-const FREE_AVATARS = AVATARS.filter((avatar) => avatar.requiredStars === 0);
+const FREE_AVATARS = AVATARS.filter((avatar) => avatar.requiredMissions === 0);
 
 export interface AuthFormValues {
 	mode: "login" | "register";

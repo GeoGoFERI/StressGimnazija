@@ -5,15 +5,15 @@ import { useProgress } from "../../hooks/useProgress";
 import "./Navbar.css";
 
 const LINKS = [
-	{ to: "/", label: "Učna pot" },
+	{ to: "/", label: "Misije" },
 	{ to: "/nagrade", label: "Nagrade" },
 ];
 
 function Navbar() {
 	const navigate = useNavigate();
 	const { user } = useProgress();
-	const inGame = useMatch("/lekcija/:lessonId/igra/*") !== null;
-	// Kam želi uporabnik, dokler ne potrdi odhoda iz igre
+	const inGame = useMatch("/misija/:missionId/korak/:stepId") !== null;
+	// Kam želi uporabnik, dokler ne potrdi odhoda iz naloge
 	const [pendingPath, setPendingPath] = useState<string | null>(null);
 
 	function handleClick(event: MouseEvent, to: string) {
@@ -71,8 +71,8 @@ function Navbar() {
 						aria-modal="true"
 						aria-labelledby="leave-title"
 					>
-						<h2 id="leave-title">Res želiš zapustiti igro?</h2>
-						<p>Tvoj napredek v tej igri se ne bo shranil</p>
+						<h2 id="leave-title">Res želiš zapustiti nalogo?</h2>
+						<p>Tvoj napredek v tej nalogi se ne bo shranil.</p>
 						<div className="leave-dialog__actions">
 							<button
 								className="leave-dialog__stay"

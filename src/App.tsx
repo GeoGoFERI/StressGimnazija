@@ -12,24 +12,21 @@ import { getAuthErrorMessage, logIn, logOut, register } from "./auth/auth";
 import { useAuth } from "./hooks/useAuth";
 import { useScrollToTop } from "./hooks/useScrollToTop";
 import { useUiAudio } from "./hooks/useUiAudio";
-import LessonAccess from "./components/lesson/LessonAccess";
+import MissionAccess from "./components/mission/MissionAccess";
 import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/footer/Footer";
 import AuthPage, { type AuthFormValues } from "./pages/auth/AuthPage";
 import "./pages/auth/AuthPage.css";
-import FillGame from "./pages/games/FillGame";
-import ListeningGame from "./pages/games/ListeningGame";
-import MatchGame from "./pages/games/MatchGame";
-import Roadmap from "./pages/home/Roadmap";
-import LessonPage from "./pages/lesson/LessonPage";
+import MissionPage from "./pages/mission/MissionPage";
+import StepRoute from "./pages/mission/StepRoute";
+import MissionMap from "./pages/missions/MissionMap";
 import EditProfile from "./pages/profile/EditProfile";
 import Profile from "./pages/profile/Profile";
 import Rewards from "./pages/rewards/Rewards";
-import { lessons } from "./data";
+import { missionsById } from "./data/missions";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
 import { useProgress } from "./hooks/useProgress";
-import MemoryGame from "./pages/games/MemoryGame";
 
 function App() {
 	useUiAudio();
@@ -92,11 +89,9 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 				<Route
 					path="/"
 					element={
-						<Roadmap
-							lessons={lessons}
-							progress={user?.lessonProgress ?? {}}
+						<MissionMap
+							progress={user?.missionProgress ?? {}}
 							displayName={user?.displayName}
-							onSelectLesson={(id) => navigate(`/lekcija/${id}`)}
 						/>
 					}
 				/>
@@ -117,9 +112,14 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 					path="/profil/uredi"
 					element={<EditProfile key={authUser.uid} user={authUser} />}
 				/>
-				<Route path="/lekcija/:lessonId" element={<LessonAccess />}>
-					<Route index element={<LessonRoute />} />
-					<Route path="igra/:gameId" element={<GameRoute />} />
+				<Route path="/misija/:missionId" element={<MissionAccess />}>
+					<Route index element={<MissionRoute />} />
+				</Route>
+				<Route
+					path="/misija/:missionId/korak/:stepId"
+					element={<MissionAccess />}
+				>
+					<Route index element={<StepRoute />} />
 				</Route>
 			</Route>
 			<Route path="*" element={<Navigate to="/" replace />} />
@@ -211,51 +211,19 @@ function AppLayout() {
 	);
 }
 
-// Lekcijo poiščemo po id-ju iz naslova, neznan id vrne na zemljevid
-function LessonRoute() {
-	const { lessonId } = useParams();
+// Misijo poiščemo po id-ju iz naslova, neznan id vrne na zemljevid
+function MissionRoute() {
+	const { missionId = "" } = useParams();
 	const { user } = useProgress();
-	const index = lessons.findIndex((lesson) => lesson.id === lessonId);
-
-	if (index === -1) {
-		return <Navigate to="/" replace />;
-	}
-
+	const mission = missionsById.get(missionId);
+	if (!mission) return <Navigate to="/" replace />;
 	return (
-		<LessonPage
-			key={lessonId}
-			lesson={lessons[index]}
-			number={index + 1}
-			progress={user?.lessonProgress[lessons[index].id]}
+		<MissionPage
+			key={missionId}
+			mission={mission}
+			progress={user?.missionProgress[mission.id]}
 		/>
 	);
-}
-
-function GameRoute() {
-	const { lessonId, gameId } = useParams();
-	const lesson = lessons.find((lesson) => lesson.id === lessonId);
-
-	if (!lesson) {
-		return <Navigate to="/" replace />;
-	}
-
-	if (gameId === "matching") {
-		return <MatchGame key={lesson.id} lesson={lesson} />;
-	}
-
-	if (gameId === "grammar") {
-		return <FillGame key={lesson.id} lesson={lesson} />;
-	}
-
-	if (gameId === "listening") {
-		return <ListeningGame key={lesson.id} lesson={lesson} />;
-	}
-
-	if (gameId === "memory") {
-		return <MemoryGame key={lesson.id} lesson={lesson} />;
-	}
-
-	return <Navigate to={`/lekcija/${lesson.id}`} replace />;
 }
 
 export default App;
