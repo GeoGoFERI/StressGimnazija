@@ -1,0 +1,39 @@
+.streak-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	box-sizing: border-box;
+	min-height: 36px;
+	padding: 4px 10px 4px 6px;
+	border-radius: 999px;
+	background: var(--sun);
+	color: var(--ink);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	text-decoration: none;
+}
+
+.streak-chip--empty {
+	background: var(--sea-soft);
+}
+
+.streak-tile {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--paper);
+}
+
+.streak-tile__count {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.streak-tile a {
+	color: var(--sea);
+	font-weight: 700;
+}

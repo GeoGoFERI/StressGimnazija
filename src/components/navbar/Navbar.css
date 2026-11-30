@@ -24,7 +24,8 @@
 	flex: 1;
 	display: flex;
 	justify-content: space-evenly;
-	font-size: 20px;
+	gap: 16px;
+	font-size: 18px;
 }
 
 .navbar__link {
@@ -45,6 +46,11 @@
 	border-bottom-color: var(--sun);
 	color: var(--sun);
 	opacity: 1;
+}
+
+.navbar .streak-chip {
+	flex-shrink: 0;
+	margin-right: -32px;
 }
 
 .navbar__avatar {
@@ -164,9 +170,25 @@
 		font-size: 22px;
 	}
 
+	/* na ozkem zaslonu se zavihki pomikajo vodoravno */
 	.navbar__links {
 		align-self: stretch;
-		font-size: 17px;
+		justify-content: flex-start;
+		gap: 18px;
+		overflow-x: auto;
+		scrollbar-width: none;
+		font-size: 16px;
+	}
+
+	.navbar__link {
+		flex-shrink: 0;
+	}
+
+	.navbar .streak-chip {
+		position: absolute;
+		top: 6px;
+		left: 16px;
+		min-height: 32px;
 	}
 
 	.navbar__link {

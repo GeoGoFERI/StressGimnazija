@@ -2,10 +2,13 @@ import { useState, type MouseEvent } from "react";
 import { NavLink, useMatch, useNavigate } from "react-router";
 import { getAvatar } from "../../data/avatars";
 import { useProgress } from "../../hooks/useProgress";
+import StreakChip from "../streak/StreakChip";
 import "./Navbar.css";
 
 const LINKS = [
 	{ to: "/", label: "Misije" },
+	{ to: "/ponavljanje", label: "Ponavljanje" },
+	{ to: "/napredek", label: "Napredek" },
 	{ to: "/nagrade", label: "Nagrade" },
 ];
 
@@ -45,6 +48,7 @@ function Navbar() {
 					</NavLink>
 				))}
 			</nav>
+			{user && <StreakChip streak={user.streak} />}
 			{user && (
 				<NavLink
 					to="/profil"
