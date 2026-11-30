@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import type { User as AuthUser } from "firebase/auth";
 import { ensureUserProfile, updateUser } from "../../auth/auth";
 import { AVATARS, isAvatarUnlocked } from "../../data/avatars";
-import { getTotalStars, type UserProfile } from "../../models/user";
+import { getCompletedMissionCount, type UserProfile } from "../../models/user";
 import { useProgress } from "../../hooks/useProgress";
 import "./EditProfile.css";
 
@@ -12,7 +12,9 @@ const MAX_VISIBLE_AVATARS = 5;
 function EditProfile({ user }: { user: AuthUser }) {
 	const navigate = useNavigate();
 	const { user: progressUser, refresh } = useProgress();
-	const totalStars = progressUser ? getTotalStars(progressUser) : 0;
+	const completedMissions = progressUser
+		? getCompletedMissionCount(progressUser)
+		: 0;
 	const [profile, setProfile] = useState<UserProfile | null>(null);
 	const [loadError, setLoadError] = useState(false);
 	const [error, setError] = useState("");
@@ -96,7 +98,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 
 	const avatars = AVATARS.filter(
 		(avatar) =>
-			isAvatarUnlocked(avatar, totalStars) ||
+			isAvatarUnlocked(avatar, completedMissions) ||
 			avatar.id === profile.avatar,
 	);
 	const selected = selectedAvatar ?? profile.avatar;
@@ -114,7 +116,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 	}
 	const hiddenCount = avatars.length - visibleAvatars.length;
 	const hasLocked = AVATARS.some(
-		(avatar) => !isAvatarUnlocked(avatar, totalStars),
+		(avatar) => !isAvatarUnlocked(avatar, completedMissions),
 	);
 
 	return (

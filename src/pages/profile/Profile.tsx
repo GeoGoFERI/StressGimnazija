@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { RewardIcon } from "../../components/RewardIcon";
 import { getAuthErrorMessage, logOut } from "../../auth/auth";
-import { lessons } from "../../data/lessons";
+import { missions } from "../../data/missions";
 import { getAvatar } from "../../data/avatars";
-import { getCompletedCount, getTotalStars, type User } from "../../models/user";
+import { getMaturaPrediction, getStrandLevels } from "../../game/mastery";
+import { getCompletedMissionCount, type User } from "../../models/user";
 import "./Profile.css";
 
 interface ProfileProps {
@@ -45,12 +46,14 @@ function Profile({ user, onEdit }: ProfileProps) {
 		</>
 	);
 
-	const completed = getCompletedCount(user);
-	const stars = getTotalStars(user);
+	const completed = getCompletedMissionCount(user);
+	const prediction = getMaturaPrediction(
+		getStrandLevels(missions, user.missionProgress),
+	);
 	const percent =
-		lessons.length === 0
+		missions.length === 0
 			? 0
-			: Math.round((completed / lessons.length) * 100);
+			: Math.round((completed / missions.length) * 100);
 	const avatar = getAvatar(user.avatar);
 
 	return (
@@ -70,15 +73,16 @@ function Profile({ user, onEdit }: ProfileProps) {
 			<section className="profile__stats">
 				<div className="profile__stat">
 					<span className="profile__value">
-						{completed}/{lessons.length}
+						<RewardIcon kind="mission" /> {completed}/
+						{missions.length}
 					</span>
-					<span className="profile__label">Končane</span>
+					<span className="profile__label">Misije</span>
 				</div>
 				<div className="profile__stat">
 					<span className="profile__value">
-						<RewardIcon kind="star" /> {stars}
+						{prediction.band ?? "–"}
 					</span>
-					<span className="profile__label">Zvezdice</span>
+					<span className="profile__label">Napoved mature</span>
 				</div>
 				<div className="profile__stat">
 					<span className="profile__value">
@@ -102,7 +106,7 @@ function Profile({ user, onEdit }: ProfileProps) {
 					style={{ width: `${percent}%` }}
 				/>
 			</div>
-			<p className="profile__percent">{percent}% poti</p>
+			<p className="profile__percent">{percent}% misij</p>
 
 			<h2 className="profile__info-title">Moji podatki</h2>
 			<section className="profile__info">

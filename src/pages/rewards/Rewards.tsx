@@ -5,7 +5,7 @@ import { RewardIcon } from "../../components/RewardIcon";
 import {
 	AVATARS,
 	getAvatar,
-	getMissingStars,
+	getMissingMissions,
 	isAvatarUnlocked,
 } from "../../data/avatars";
 import { OUTFITS } from "../../data/outfits";
@@ -16,7 +16,7 @@ import {
 	THEMES,
 	type ShopItem,
 } from "../../data/shop";
-import { getTotalStars, type User } from "../../models/user";
+import { getCompletedMissionCount, type User } from "../../models/user";
 import { useProgress } from "../../hooks/useProgress";
 import { applyItem, buyItem } from "../../services/shop";
 import { plural } from "../../utils/plural";
@@ -24,10 +24,10 @@ import "./Rewards.css";
 
 type Tab = "avatarji" | "trgovina";
 
-// Nagrade za zvezdice in trgovina s temami, okvirji in oblačili
+// Nagrade za misije in trgovina s temami, okvirji in oblačili
 function Rewards() {
 	const { user } = useProgress();
-	const totalStars = user ? getTotalStars(user) : 0;
+	const completedMissions = user ? getCompletedMissionCount(user) : 0;
 	// Zavihek je v naslovu (?tab=trgovina), da deluje povezava s profila in gumb Nazaj
 	const [searchParams, setSearchParams] = useSearchParams();
 	const tab: Tab =
@@ -42,12 +42,12 @@ function Rewards() {
 			<h1 className="rewards__title">Nagrade</h1>
 			<div className="rewards__chips">
 				<span className="rewards__chip rewards__chip--stars">
-					<RewardIcon kind="star" />{" "}
-					{plural(totalStars, [
-						"zvezdica",
-						"zvezdici",
-						"zvezdice",
-						"zvezdic",
+					<RewardIcon kind="mission" />{" "}
+					{plural(completedMissions, [
+						"misija",
+						"misiji",
+						"misije",
+						"misij",
 					])}
 				</span>
 				<span className="rewards__chip rewards__chip--shells">
@@ -94,7 +94,7 @@ function Rewards() {
 				aria-labelledby={`rewards-tab-${tab}`}
 			>
 				{tab === "avatarji" ? (
-					<AvatarsTab totalStars={totalStars} />
+					<AvatarsTab completedMissions={completedMissions} />
 				) : (
 					user && <ShopTab user={user} />
 				)}
@@ -104,10 +104,10 @@ function Rewards() {
 }
 
 // Naslednji avatar in mreža vseh avatarjev
-function AvatarsTab({ totalStars }: { totalStars: number }) {
-	// AVATARS so razvrščeni po zvezdicah, prvi zaklenjen je naslednji
+function AvatarsTab({ completedMissions }: { completedMissions: number }) {
+	// AVATARS so razvrščeni po številu misij, prvi zaklenjen je naslednji
 	const next = AVATARS.find(
-		(avatar) => !isAvatarUnlocked(avatar, totalStars),
+		(avatar) => !isAvatarUnlocked(avatar, completedMissions),
 	);
 
 	return (
@@ -126,31 +126,34 @@ function AvatarsTab({ totalStars }: { totalStars: number }) {
 						<div
 							className="rewards__progress"
 							role="progressbar"
-							aria-valuenow={totalStars}
-							aria-valuemax={next.requiredStars}
+							aria-valuenow={completedMissions}
+							aria-valuemax={next.requiredMissions}
 							aria-label="Napredek do naslednjega avatarja"
 						>
 							<div
 								className="rewards__bar"
 								style={{
-									width: `${Math.min(100, (totalStars / next.requiredStars) * 100)}%`,
+									width: `${Math.min(100, (completedMissions / next.requiredMissions) * 100)}%`,
 								}}
 							/>
 						</div>
 						<p className="rewards__next-missing">
-							še {getMissingStars(next, totalStars)}{" "}
-							<RewardIcon kind="star" />
+							še {getMissingMissions(next, completedMissions)}{" "}
+							<RewardIcon kind="mission" />
 						</p>
 					</div>
 				</section>
 			) : (
-				<p className="rewards__done">Odklenil si vse avatarje! 🎉</p>
+				<p className="rewards__done">Odklenil si vse avatarje!</p>
 			)}
 
 			<h2 className="rewards__subtitle">Avatarji</h2>
 			<ul className="rewards__grid">
 				{AVATARS.map((avatar) => {
-					const unlocked = isAvatarUnlocked(avatar, totalStars);
+					const unlocked = isAvatarUnlocked(
+						avatar,
+						completedMissions,
+					);
 
 					let className = "rewards__avatar";
 					if (!unlocked) className += " rewards__avatar--locked";
@@ -165,8 +168,8 @@ function AvatarsTab({ totalStars }: { totalStars: number }) {
 								</span>
 							) : (
 								<span className="rewards__status">
-									{avatar.requiredStars}{" "}
-									<RewardIcon kind="star" />
+									{avatar.requiredMissions}{" "}
+									<RewardIcon kind="mission" />
 								</span>
 							)}
 						</li>
