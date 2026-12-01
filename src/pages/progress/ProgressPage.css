@@ -1,0 +1,188 @@
+.progress-page {
+	box-sizing: border-box;
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 18px 16px 32px;
+}
+
+.progress-page button:focus-visible {
+	outline: 3px solid var(--sea);
+	outline-offset: 3px;
+}
+
+.progress-page__title {
+	margin: 0 0 12px;
+	font-size: 26px;
+}
+
+.matura-card {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 18px;
+	border-radius: 20px;
+	background: var(--night);
+	color: #ffffff;
+}
+
+.matura-card__band {
+	margin: 0;
+	min-width: 72px;
+	font-size: 56px;
+	font-weight: 700;
+	line-height: 1;
+	text-align: center;
+}
+
+.matura-card__body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.matura-card__body h2 {
+	margin: 0;
+	font-size: 16px;
+}
+
+.matura-card__body p {
+	margin: 0;
+	color: #c9dcee;
+	font-size: 14px;
+}
+
+.matura-card__bar {
+	height: 8px;
+	border-radius: 99px;
+	background: #3a6290;
+	overflow: hidden;
+}
+
+.matura-card__bar div {
+	height: 100%;
+	background: var(--sun);
+}
+
+.progress-card {
+	margin-top: 12px;
+	padding: 12px 16px 14px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--paper);
+}
+
+.progress-card h2 {
+	margin: 0;
+	font-size: 17px;
+}
+
+.radar svg {
+	display: block;
+}
+
+.radar__label {
+	paint-order: stroke;
+	stroke: var(--paper);
+	stroke-width: 4px;
+}
+
+.progress-card__bars {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 14px;
+}
+
+.progress-card__bars li {
+	display: grid;
+	grid-template-columns: 110px 1fr 32px;
+	align-items: center;
+	gap: 10px;
+}
+
+.progress-card__track {
+	height: 6px;
+	border-radius: 99px;
+	background: var(--bg);
+	overflow: hidden;
+}
+
+.progress-card__track span {
+	display: block;
+	height: 100%;
+	background: var(--sea);
+}
+
+.progress-card__level {
+	font-weight: 700;
+	text-align: right;
+}
+
+.weakest-card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 12px;
+	padding: 14px 16px;
+	border-radius: 18px;
+	background: var(--berry-soft);
+}
+
+.weakest-card p {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.45;
+}
+
+.weakest-card button {
+	min-height: 46px;
+	border: none;
+	border-radius: 12px;
+	background: var(--berry);
+	color: #ffffff;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.weakest-card__none {
+	color: var(--muted);
+}
+
+.progress-tiles {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.progress-tiles li {
+	display: flex;
+	flex-direction: column;
+	padding: 10px 12px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--paper);
+}
+
+.progress-tiles b {
+	font-size: 24px;
+}
+
+.progress-tiles span {
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.progress-page__disclaimer {
+	margin: 10px 0 0;
+	color: var(--muted);
+	font-size: 13px;
+}
