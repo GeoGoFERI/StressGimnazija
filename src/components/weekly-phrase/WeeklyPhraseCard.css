@@ -1,0 +1,45 @@
+.weekly-phrase {
+	padding: 16px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--paper);
+}
+
+.weekly-phrase__label {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 4px;
+	margin: 0 0 8px;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.weekly-phrase__en {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+.weekly-phrase__kind {
+	margin: 4px 0 0;
+	color: var(--night);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.weekly-phrase__sl {
+	margin: 8px 0 0;
+	color: var(--muted);
+}
+
+.weekly-phrase__example {
+	margin: 10px 0 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--sun-soft);
+	font-size: 15px;
+	line-height: 1.45;
+}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { weeklyWords } from "../data/weekly-words";
+import { allPhrases } from "../data/missions";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -16,9 +16,8 @@ const rangeFormatter = new Intl.DateTimeFormat("sl-SI", {
 	month: "long",
 });
 
-const wordsByOrder = new Map(weeklyWords.map((word) => [word.order, word]));
-
-export function getWeeklyWord(now = new Date()) {
+// Fraza tedna: teden v letu po ljubljanskem času izbere frazo iz vseh misij
+export function getWeeklyPhrase(now = new Date()) {
 	const parts = sloveniaDateFormatter.formatToParts(now);
 
 	function getPart(type: "year" | "month" | "day") {
@@ -35,11 +34,7 @@ export function getWeeklyWord(now = new Date()) {
 	const dayIndex = Math.floor((today - yearStart) / DAY_MS);
 
 	const order = Math.min(52, Math.floor(dayIndex / 7) + 1);
-	const word = wordsByOrder.get(order);
-
-	if (!word) {
-		throw new Error(`Missing weekly word with order ${order}.`);
-	}
+	const phrase = allPhrases[(order - 1) % allPhrases.length];
 
 	const startDate = new Date(yearStart + (order - 1) * 7 * DAY_MS);
 
@@ -50,7 +45,7 @@ export function getWeeklyWord(now = new Date()) {
 	);
 
 	return {
-		word,
+		phrase,
 		order,
 		startDate,
 		endDate,
@@ -58,7 +53,7 @@ export function getWeeklyWord(now = new Date()) {
 	};
 }
 
-export function useWeeklyWord() {
+export function useWeeklyPhrase() {
 	const [now, setNow] = useState(() => new Date());
 
 	useEffect(() => {
@@ -86,5 +81,5 @@ export function useWeeklyWord() {
 		};
 	}, []);
 
-	return getWeeklyWord(now);
+	return getWeeklyPhrase(now);
 }
