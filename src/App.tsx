@@ -20,6 +20,10 @@ import "./pages/auth/AuthPage.css";
 import MissionPage from "./pages/mission/MissionPage";
 import StepRoute from "./pages/mission/StepRoute";
 import MissionMap from "./pages/missions/MissionMap";
+import ProgressPage from "./pages/progress/ProgressPage";
+import ReviewPage from "./pages/review/ReviewPage";
+import StreakCard from "./components/streak/StreakCard";
+import WeeklyPhraseCard from "./components/weekly-phrase/WeeklyPhraseCard";
 import EditProfile from "./pages/profile/EditProfile";
 import Profile from "./pages/profile/Profile";
 import Rewards from "./pages/rewards/Rewards";
@@ -92,8 +96,24 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 						<MissionMap
 							progress={user?.missionProgress ?? {}}
 							displayName={user?.displayName}
+							aside={
+								<>
+									{user && (
+										<StreakCard streak={user.streak} />
+									)}
+									<WeeklyPhraseCard />
+								</>
+							}
 						/>
 					}
+				/>
+				<Route
+					path="/ponavljanje"
+					element={user && <ReviewPage key={user.id} user={user} />}
+				/>
+				<Route
+					path="/napredek"
+					element={user && <ProgressPage user={user} />}
 				/>
 				<Route path="/nagrade" element={<Rewards />} />
 				<Route
