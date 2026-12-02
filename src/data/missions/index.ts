@@ -1,9 +1,19 @@
 import type { Mission } from "../../models/mission";
 import type { Phrase } from "../../models/phrase";
 
+import { freeTimeMission } from "./free-time";
+import { friendsMission } from "./friends";
+import { healthMission } from "./health";
 import { mediaMission } from "./media";
+import { youthMission } from "./youth";
 
-const allMissions: Mission[] = [mediaMission];
+const allMissions: Mission[] = [
+	freeTimeMission,
+	friendsMission,
+	healthMission,
+	youthMission,
+	mediaMission,
+];
 
 // Vrstni red določa `order`, ne vrstni red v zgornjem seznamu
 export const missions: Mission[] = [...allMissions].sort(
