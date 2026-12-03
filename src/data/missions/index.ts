@@ -5,6 +5,10 @@ import { freeTimeMission } from "./free-time";
 import { friendsMission } from "./friends";
 import { healthMission } from "./health";
 import { mediaMission } from "./media";
+import { natureMission } from "./nature";
+import { schoolWorkMission } from "./school-work";
+import { societyMission } from "./society";
+import { thenNowMission } from "./then-now";
 import { youthMission } from "./youth";
 
 const allMissions: Mission[] = [
@@ -12,7 +16,11 @@ const allMissions: Mission[] = [
 	friendsMission,
 	healthMission,
 	youthMission,
+	societyMission,
+	natureMission,
+	thenNowMission,
 	mediaMission,
+	schoolWorkMission,
 ];
 
 // Vrstni red določa `order`, ne vrstni red v zgornjem seznamu

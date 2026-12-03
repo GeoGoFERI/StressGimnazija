@@ -11,7 +11,11 @@ function formality(recipient: string): number {
 	const lower = recipient.toLowerCase();
 	if (/prijatelj|sošol|brat|sestr|bratran|sestrič|cimer|vrstnik/.test(lower))
 		return 0.12;
-	if (/učitelj|razredni|trener|mentor|sosed|profesor/.test(lower))
+	if (
+		/učitelj|razredni|trener|mentor|sosed|profesor|skupin|prostovoljc/.test(
+			lower,
+		)
+	)
 		return 0.55;
 	return 0.92;
 }
