@@ -37,6 +37,14 @@ export const healthRadio: Recording = {
 		},
 		{
 			speaker: "dana",
+			text: "Does that happen to adults too?",
+		},
+		{
+			speaker: "priya",
+			text: "Much less. The shift usually starts around puberty, and then, in your early twenties, the clock slowly moves back again.",
+		},
+		{
+			speaker: "dana",
 			text: "But school still starts at eight.",
 		},
 		{

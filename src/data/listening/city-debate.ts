@@ -54,6 +54,14 @@ export const cityDebate: Recording = {
 		},
 		{
 			speaker: "siobhan",
+			text: "Has the council asked businesses like yours for their opinion?",
+		},
+		{
+			speaker: "jonas",
+			text: "Yes, there will be a survey after six months. And I will fill it in, believe me.",
+		},
+		{
+			speaker: "siobhan",
 			text: "And what would you say to people who think one car-free day won't change anything?",
 		},
 		{

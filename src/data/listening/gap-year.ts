@@ -37,6 +37,14 @@ export const gapYear: Recording = {
 		},
 		{
 			speaker: "hughes",
+			text: "How did your parents react?",
+		},
+		{
+			speaker: "chloe",
+			text: "Mum was worried at first. Dad just said one year is nothing in a whole life. They came round eventually.",
+		},
+		{
+			speaker: "hughes",
 			text: "And what did you actually do?",
 		},
 		{

@@ -1,12 +1,16 @@
 import type { Mission } from "../../models/mission";
 import type { Phrase } from "../../models/phrase";
 
+import { cultureMission } from "./culture";
 import { freeTimeMission } from "./free-time";
 import { friendsMission } from "./friends";
+import { globalMission } from "./global";
 import { healthMission } from "./health";
+import { heritageMission } from "./heritage";
 import { mediaMission } from "./media";
 import { natureMission } from "./nature";
 import { schoolWorkMission } from "./school-work";
+import { scienceMission } from "./science";
 import { societyMission } from "./society";
 import { thenNowMission } from "./then-now";
 import { youthMission } from "./youth";
@@ -21,6 +25,10 @@ const allMissions: Mission[] = [
 	thenNowMission,
 	mediaMission,
 	schoolWorkMission,
+	cultureMission,
+	scienceMission,
+	globalMission,
+	heritageMission,
 ];
 
 // Vrstni red določa `order`, ne vrstni red v zgornjem seznamu
