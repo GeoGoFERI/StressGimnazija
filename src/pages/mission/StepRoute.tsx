@@ -13,6 +13,7 @@ import PhrasesTask from "../tasks/PhrasesTask/PhrasesTask";
 import ReadingTask from "../tasks/ReadingTask/ReadingTask";
 import RegisterTask from "../tasks/RegisterTask/RegisterTask";
 import UseOfEnglishTask from "../tasks/UseOfEnglishTask/UseOfEnglishTask";
+import WritingTask from "../tasks/WritingTask/WritingTask";
 
 interface StepViewProps {
 	mission: Mission;
@@ -38,6 +39,8 @@ function StepView({ mission, step, onFinish, onBack }: StepViewProps) {
 			return <LinkersTask {...common} task={task} />;
 		case "mediation":
 			return <MediationTask {...common} task={task} />;
+		case "writing":
+			return <WritingTask {...common} task={task} />;
 		default:
 			return (
 				<main className="task">

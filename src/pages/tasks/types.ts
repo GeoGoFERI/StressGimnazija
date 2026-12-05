@@ -6,7 +6,7 @@ export interface TaskProps<T extends Task["type"]> {
 	mission: Mission;
 	step: MissionStep;
 	task: Extract<Task, { type: T }>;
-	onFinish: (attempt: StepAttempt) => void;
+	onFinish: (attempt: StepAttempt, unsaved?: string) => void;
 	onBack: () => void;
 }
 
