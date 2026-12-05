@@ -33,7 +33,7 @@ export function feedbackSystemPrompt(request: FeedbackRequest): string {
 		"- accuracy: grammatical accuracy (tenses, agreement, articles, word order, spelling).",
 		"",
 		"Give up to 8 corrections, most important first. Each correction must quote the exact original span from the student text character for character (so it can be found in the text), give an English suggestion that replaces only that span, and explain the problem briefly in Slovenian.",
-		"Be encouraging: name up to 3 concrete strengths. Give one concrete next step. All explanations, strengths and tips must be in Slovenian and address the student informally (use "ti", never "vi"); the corrections themselves and the model answer are in English.",
+		"Be encouraging: name up to 3 concrete strengths. Give one concrete next step. All explanations, strengths and tips must be in Slovenian and address the student informally (use 'ti', never 'vi'); the corrections themselves and the model answer are in English.",
 		"Estimate the overall level as B1, B2 or C1.",
 		`Write a short model answer for the same task in ${range}.`,
 		"",
