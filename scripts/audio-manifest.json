@@ -617,6 +617,462 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"listening/city-debate/01": {
+		"text": "Hello and welcome to Street Talk. I'm Siobhán, and I'm standing outside a little café in the old town, where from next month cars won't be allowed on Saturdays. Jonas, you run this café. How do you feel about the plan?",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/02": {
+		"text": "Honestly? At the beginning I was very angry. I have had this café for twelve years, no, thirteen now, and many of my customers come by car, especially older people.",
+		"voiceId": "JBFqnCBsd6RMkjVDRZzb",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/03": {
+		"text": "So you're against it.",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/04": {
+		"text": "Well, not completely. Last summer the city closed the street for one weekend, for a festival. And you know what? I sold more coffee than ever. People walked slowly, they sat outside, they stayed longer.",
+		"voiceId": "JBFqnCBsd6RMkjVDRZzb",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/05": {
+		"text": "But a festival isn't a normal Saturday, is it?",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/06": {
+		"text": "No, that's true. So I say, okay, let's try it, but the city must do its part. The bus must come more often, and there must be places for people who cannot walk far.",
+		"voiceId": "JBFqnCBsd6RMkjVDRZzb",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/07": {
+		"text": "Some residents told me they're worried about deliveries.",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/08": {
+		"text": "Yes, me too. My milk and bread arrive at seven in the morning, so if deliveries are allowed until ten, it's fine for me. For the restaurant next door, maybe not. They get fresh fish later.",
+		"voiceId": "JBFqnCBsd6RMkjVDRZzb",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/09": {
+		"text": "Has the council asked businesses like yours for their opinion?",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/10": {
+		"text": "Yes, there will be a survey after six months. And I will fill it in, believe me.",
+		"voiceId": "JBFqnCBsd6RMkjVDRZzb",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/11": {
+		"text": "And what would you say to people who think one car-free day won't change anything?",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/12": {
+		"text": "Maybe it is small. But my daughter rides her bike to school now, because she says the streets feel safer. For me, that is already something.",
+		"voiceId": "JBFqnCBsd6RMkjVDRZzb",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/city-debate/13": {
+		"text": "Jonas, thank you. Back to the studio.",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/01": {
+		"text": "Good afternoon, everyone. I'm Mr Hughes, the careers adviser, and today I'm talking to Chloe, who came back from her gap year last month. Chloe, welcome.",
+		"voiceId": "onwK4e9ZLuTAKqWW03F9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/02": {
+		"text": "Thanks for having me.",
+		"voiceId": "cgSgspJ2msm6clMCkdW9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/03": {
+		"text": "So, first question. Why did you decide to take a year off?",
+		"voiceId": "onwK4e9ZLuTAKqWW03F9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/04": {
+		"text": "Honestly, I was exhausted after my final exams. And I had no idea what to study. I'd applied for law because my parents are lawyers, but I wasn't sure it was really me.",
+		"voiceId": "cgSgspJ2msm6clMCkdW9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/05": {
+		"text": "How did your parents react?",
+		"voiceId": "onwK4e9ZLuTAKqWW03F9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/06": {
+		"text": "Mum was worried at first. Dad just said one year is nothing in a whole life. They came round eventually.",
+		"voiceId": "cgSgspJ2msm6clMCkdW9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/07": {
+		"text": "And what did you actually do?",
+		"voiceId": "onwK4e9ZLuTAKqWW03F9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/08": {
+		"text": "For the first six months I worked in a café back home in Brisbane, to save money. Then I volunteered at a marine research centre for three months. Counting turtles, mostly.",
+		"voiceId": "cgSgspJ2msm6clMCkdW9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/09": {
+		"text": "Turtles! And did that help you decide?",
+		"voiceId": "onwK4e9ZLuTAKqWW03F9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/10": {
+		"text": "Totally. I realised I love being outdoors and working with data, which, I mean, I never expected. So I've applied for environmental science instead of law.",
+		"voiceId": "cgSgspJ2msm6clMCkdW9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/11": {
+		"text": "That's quite a change. Were there any downsides?",
+		"voiceId": "onwK4e9ZLuTAKqWW03F9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/12": {
+		"text": "Yeah, a few. My friends all started uni without me, so I felt a bit left out. And getting back into studying is harder than I thought. Last week I had to read forty pages and I kept falling asleep.",
+		"voiceId": "cgSgspJ2msm6clMCkdW9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/13": {
+		"text": "That's very common, actually. I usually tell students to keep one small study habit during a gap year, even just reading in English for twenty minutes a day.",
+		"voiceId": "onwK4e9ZLuTAKqWW03F9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/14": {
+		"text": "I wish someone had told me that!",
+		"voiceId": "cgSgspJ2msm6clMCkdW9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/15": {
+		"text": "Well, now you know. Final question: would you recommend it?",
+		"voiceId": "onwK4e9ZLuTAKqWW03F9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/gap-year/16": {
+		"text": "Yes, but only with a plan. Don't just stay at home and sleep.",
+		"voiceId": "cgSgspJ2msm6clMCkdW9",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/01": {
+		"text": "Good morning, you're listening to Morning Check-Up. I'm Dana, and with me in the studio is Dr Priya Nair, who studies sleep in young people. Welcome, Priya.",
+		"voiceId": "EXAVITQu4vr4xnSDxMaL",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/02": {
+		"text": "Thank you, Dana. Lovely to be here.",
+		"voiceId": "pFZP5JQG7iQjIQuC4Bku",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/03": {
+		"text": "So, let's start with the big question. Are teenagers just lazy in the morning?",
+		"voiceId": "EXAVITQu4vr4xnSDxMaL",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/04": {
+		"text": "No, not at all. Actually, it's biology. During the teenage years the body clock moves later, so most teens simply don't feel sleepy until, well, eleven or even midnight.",
+		"voiceId": "pFZP5JQG7iQjIQuC4Bku",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/05": {
+		"text": "Does that happen to adults too?",
+		"voiceId": "EXAVITQu4vr4xnSDxMaL",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/06": {
+		"text": "Much less. The shift usually starts around puberty, and then, in your early twenties, the clock slowly moves back again.",
+		"voiceId": "pFZP5JQG7iQjIQuC4Bku",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/07": {
+		"text": "But school still starts at eight.",
+		"voiceId": "EXAVITQu4vr4xnSDxMaL",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/08": {
+		"text": "Exactly, and that's the problem. If you fall asleep at midnight and get up at half past six, you're losing two hours every night. Over a week that's, er, almost a whole night's sleep.",
+		"voiceId": "pFZP5JQG7iQjIQuC4Bku",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/09": {
+		"text": "Wow. And phones make it worse, I guess?",
+		"voiceId": "EXAVITQu4vr4xnSDxMaL",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/10": {
+		"text": "They can, yes. In our study we asked two hundred students to keep their phones out of the bedroom for two weeks. Most of them fell asleep about twenty minutes earlier.",
+		"voiceId": "pFZP5JQG7iQjIQuC4Bku",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/11": {
+		"text": "Only twenty minutes? That doesn't sound like much.",
+		"voiceId": "EXAVITQu4vr4xnSDxMaL",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/12": {
+		"text": "I thought the same at first. But twenty minutes every night adds up. And the students said they felt calmer in the mornings, which, honestly, surprised me more than the numbers.",
+		"voiceId": "pFZP5JQG7iQjIQuC4Bku",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/13": {
+		"text": "So what's your advice for listeners who are, let's say, glued to their screens?",
+		"voiceId": "EXAVITQu4vr4xnSDxMaL",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/14": {
+		"text": "Don't try to change everything at once. Start with one thing. Charge your phone in the kitchen. That's it.",
+		"voiceId": "pFZP5JQG7iQjIQuC4Bku",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/health-radio/15": {
+		"text": "Simple. Dr Priya Nair, thank you so much.",
+		"voiceId": "EXAVITQu4vr4xnSDxMaL",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/01": {
+		"text": "Hi, and welcome back to Signal and Noise. I'm Hannah.",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/02": {
+		"text": "And I'm Marcus. So, Hannah, before we started recording, you told me something kind of embarrassing.",
+		"voiceId": "iP95p4xoKVk53GoZ742B",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/03": {
+		"text": "I did, yeah. I watched one video about sourdough bread. Just one. And now my whole feed is, um, basically bakeries.",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/04": {
+		"text": "Classic. That's the algorithm doing exactly what it was built to do. You watched to the end, so it thinks, okay, she loves bread.",
+		"voiceId": "iP95p4xoKVk53GoZ742B",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/05": {
+		"text": "But I don't! Well, I mean, I like eating it. I just don't want three hundred videos about it.",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/06": {
+		"text": "Right, and that's the thing. These systems measure attention, not happiness. If you stop scrolling, that counts as a yes.",
+		"voiceId": "iP95p4xoKVk53GoZ742B",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/07": {
+		"text": "Which is a bit worrying when it's not bread but, say, news. I read a survey, sorry, a report, not a survey, saying lots of teenagers get most of their news from short videos.",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/08": {
+		"text": "Honestly? I don't think that's automatically bad. Short videos can be really good at explaining things. The problem is when you only ever see one side.",
+		"voiceId": "iP95p4xoKVk53GoZ742B",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/09": {
+		"text": "So what do you actually do about it? Personally, I mean.",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/10": {
+		"text": "Two things. I search for stuff on purpose instead of waiting for it to show up. And once a month I go through who I follow and, you know, clear it out.",
+		"voiceId": "iP95p4xoKVk53GoZ742B",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/11": {
+		"text": "I like that. Mine's simpler. If a post makes me furious in the first three seconds, I don't share it. I wait an hour.",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/12": {
+		"text": "The one-hour rule. I might steal that.",
+		"voiceId": "iP95p4xoKVk53GoZ742B",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/media-podcast/13": {
+		"text": "Go ahead. Right, after the break we're talking to a listener who spent a whole week with no recommendations at all.",
+		"voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/01": {
+		"text": "Morning, Lucía! You're up early. Are you all right?",
+		"voiceId": "IKne3meq5aSn9XLyUdCD",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/02": {
+		"text": "Morning, Callum. Not really. I couldn't sleep. Tomorrow I have my first presentation in English, and I am so nervous.",
+		"voiceId": "FGY2WhTYpPnrIDTdsKH5",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/03": {
+		"text": "Och, you'll be fine. Your English is miles better than my Spanish.",
+		"voiceId": "IKne3meq5aSn9XLyUdCD",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/04": {
+		"text": "Thank you, but that is not difficult. You only know 'hola' and 'cerveza'.",
+		"voiceId": "FGY2WhTYpPnrIDTdsKH5",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/05": {
+		"text": "Fair point. So what's the presentation about?",
+		"voiceId": "IKne3meq5aSn9XLyUdCD",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/06": {
+		"text": "Differences between our countries. It's at ten, in front of thirty students and a professor who never smiles.",
+		"voiceId": "FGY2WhTYpPnrIDTdsKH5",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/07": {
+		"text": "Ah, Professor Grant. He smiles, I promise. Just not on Mondays. Go on, what's your plan?",
+		"voiceId": "IKne3meq5aSn9XLyUdCD",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/08": {
+		"text": "Spain and Scotland. I was thinking to talk about food, but maybe this is too, how do you say, too obvious?",
+		"voiceId": "FGY2WhTYpPnrIDTdsKH5",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/09": {
+		"text": "Bit obvious, aye. What surprised you most when you arrived?",
+		"voiceId": "IKne3meq5aSn9XLyUdCD",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/10": {
+		"text": "Honestly? The dinner time. At home we eat at nine, half past nine. Here people eat at six! The first week I was always hungry at midnight.",
+		"voiceId": "FGY2WhTYpPnrIDTdsKH5",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/11": {
+		"text": "Ha! See, that's a good start. People love that kind of thing.",
+		"voiceId": "IKne3meq5aSn9XLyUdCD",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/12": {
+		"text": "And the weather, of course. In September everybody told me, it's a lovely day, and it was raining.",
+		"voiceId": "FGY2WhTYpPnrIDTdsKH5",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/13": {
+		"text": "Well, it wasn't raining much. That counts as lovely here.",
+		"voiceId": "IKne3meq5aSn9XLyUdCD",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/14": {
+		"text": "You see? This is exactly what I mean. For you this is normal.",
+		"voiceId": "FGY2WhTYpPnrIDTdsKH5",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/15": {
+		"text": "So talk about that. How what's normal depends on where you grew up. That's a proper presentation.",
+		"voiceId": "IKne3meq5aSn9XLyUdCD",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/16": {
+		"text": "Mm, I like it. Can I practise with you tonight? Ten minutes, maybe fifteen.",
+		"voiceId": "FGY2WhTYpPnrIDTdsKH5",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/17": {
+		"text": "Sure. I'll make dinner at six, and you can present while we eat.",
+		"voiceId": "IKne3meq5aSn9XLyUdCD",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/18": {
+		"text": "At six? No way. Seven, my final offer.",
+		"voiceId": "FGY2WhTYpPnrIDTdsKH5",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"listening/year-abroad/19": {
+		"text": "Deal.",
+		"voiceId": "IKne3meq5aSn9XLyUdCD",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"lunch": {
 		"text": "lunch",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
