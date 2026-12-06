@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { parseFeedbackResult } from "../../src/models/ai.ts";
+import { parseChatResult, parseFeedbackResult } from "../../src/models/ai.ts";
 import { SAMPLE_REQUESTS } from "./fixtures/samples.ts";
-import { handleFeedback } from "./handler.ts";
+import { handleChat, handleFeedback } from "./handler.ts";
 import { createRateLimiter, readAiConfig } from "./plugin.ts";
 import { feedbackSystemPrompt, feedbackUserMessage } from "./prompts.ts";
 
@@ -143,5 +143,117 @@ describe("createRateLimiter", () => {
 		for (let i = 0; i < 20; i++) expect(allow(1000)).toBe(true);
 		expect(allow(1000)).toBe(false);
 		expect(allow(61_001)).toBe(true);
+	});
+});
+
+describe("handleChat", () => {
+	const user = (content: string) => ({ role: "user" as const, content });
+	const ai = (content: string) => ({ role: "assistant" as const, content });
+
+	it("zavrne neznan scenarij in pogovor, ki ne konča s sporočilom dijaka", async () => {
+		expect(
+			(
+				await handleChat(
+					{ scenarioId: "nope", messages: [user("Hi")] },
+					{ config: null },
+				)
+			).status,
+		).toBe(400);
+		expect(
+			(
+				await handleChat(
+					{
+						scenarioId: "cafe-owner",
+						messages: [user("Hi"), ai("Hello")],
+					},
+					{ config: null },
+				)
+			).status,
+		).toBe(400);
+	});
+
+	it("v načinu mock odgovarja po scenariju in konča s povratno informacijo", async () => {
+		const first = await handleChat(
+			{ scenarioId: "cafe-owner", messages: [user("Hello!")] },
+			{ config: null },
+		);
+		expect(first.body).toMatchObject({ mock: true, done: false });
+		const messages = [
+			user("1"),
+			ai("a"),
+			user("2"),
+			ai("b"),
+			user("3"),
+			ai("c"),
+			user("4"),
+		];
+		const last = await handleChat(
+			{ scenarioId: "cafe-owner", messages },
+			{ config: null },
+		);
+		expect(last.body).toMatchObject({
+			mock: true,
+			done: true,
+			goalMet: true,
+		});
+		expect(parseChatResult(last.body)?.feedbackSl).toBeDefined();
+		const early = await handleChat(
+			{
+				scenarioId: "cafe-owner",
+				messages: [user("1"), ai("a")],
+				finish: true,
+			},
+			{ config: null },
+		);
+		expect(early.body).toMatchObject({ done: true, goalMet: false });
+	});
+
+	it("ne dovoli več kot 10 sporočil dijaka", async () => {
+		const messages = Array.from({ length: 11 }, (_, i) => [
+			user(`m${i}`),
+			ai("ok"),
+		])
+			.flat()
+			.slice(0, 21);
+		expect(
+			(
+				await handleChat(
+					{ scenarioId: "cafe-owner", messages },
+					{ config: null },
+				)
+			).status,
+		).toBe(400);
+	});
+
+	it("ob 10. sporočilu zahteva konec; zavrne odgovor brez done", async () => {
+		const messages = Array.from({ length: 10 }, (_, i) => [
+			user(`m${i}`),
+			ai("ok"),
+		])
+			.flat()
+			.slice(0, 19);
+		const notDone = JSON.stringify({ reply: "Sure!", done: false });
+		const fetchImpl = fakeFetch(notDone, notDone);
+		const result = await handleChat(
+			{ scenarioId: "cafe-owner", messages },
+			{ config, fetchImpl },
+		);
+		expect(result.status).toBe(502);
+		const body = JSON.parse(
+			(
+				fetchImpl as unknown as {
+					mock: { calls: [string, RequestInit][] };
+				}
+			).mock.calls[0][1].body as string,
+		);
+		expect(body.messages.at(-1).content).toContain(
+			"You must end the conversation now",
+		);
+		expect(body.messages[0].content).toContain(
+			"Never ask for personal data",
+		);
+		expect(body.messages.at(-2).content).toContain(
+			"<student_text>m9</student_text>",
+		);
 	});
 });

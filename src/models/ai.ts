@@ -64,6 +64,26 @@ export interface ChatMessage {
 export interface ChatRequest {
 	scenarioId: string;
 	messages: ChatMessage[];
+	// dijak je pogovor končal sam; model naj ga zaključi
+	finish?: boolean;
+}
+
+export type ChatRegister = "formal" | "neutral" | "informal";
+
+export interface ChatScenario {
+	id: string;
+	missionId: string;
+	titleSl: string;
+	aiRoleSl: string; // koga igra AI
+	studentRoleSl: string; // kdo si ti
+	goalSl: string;
+	register: ChatRegister;
+	registerHintSl: string;
+	openingLine: string;
+	// za model: kdo je, kaj ve in kdaj je cilj dosežen
+	persona: string;
+	goalCriteria: string;
+	mockReplies: string[];
 }
 
 export interface ChatFeedback {
@@ -75,6 +95,7 @@ export interface ChatFeedback {
 export interface ChatResult {
 	reply: string;
 	done: boolean;
+	goalMet?: boolean;
 	feedbackSl?: ChatFeedback;
 }
 
@@ -195,6 +216,9 @@ export function parseChatResult(value: unknown): ChatResult | null {
 		return {
 			reply: value.reply,
 			done: value.done,
+			...(typeof value.goalMet === "boolean"
+				? { goalMet: value.goalMet }
+				: {}),
 			feedbackSl: {
 				registerSl: feedback.registerSl,
 				strategiesSl: feedback.strategiesSl,
@@ -270,5 +294,25 @@ export function parseChatRequest(value: unknown): RequestCheck<ChatRequest> {
 		}
 		messages.push({ role: message.role, content: message.content });
 	}
-	return { ok: true, value: { scenarioId: value.scenarioId, messages } };
+	if (
+		messages.filter((message) => message.role === "user").length >
+		MAX_CHAT_STUDENT_TURNS
+	) {
+		return { ok: false, error: "Pogovor je že končan." };
+	}
+	const finish = value.finish === true;
+	if (
+		messages.length === 0 ||
+		(!finish && messages[messages.length - 1].role !== "user")
+	) {
+		return { ok: false, error: "Zadnje sporočilo mora biti tvoje." };
+	}
+	return {
+		ok: true,
+		value: {
+			scenarioId: value.scenarioId,
+			messages,
+			...(finish ? { finish: true } : {}),
+		},
+	};
 }

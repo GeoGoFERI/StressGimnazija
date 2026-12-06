@@ -1,5 +1,7 @@
 import {
 	countWords,
+	type ChatResult,
+	type ChatScenario,
 	type Correction,
 	type FeedbackRequest,
 	type FeedbackResult,
@@ -102,5 +104,38 @@ export function mockFeedback(request: FeedbackRequest): FeedbackResult {
 		nextStepSl: lengthOk
 			? "Preveri, ali si odgovoril(a) na vse točke naloge, in zamenjaj splošne besede z natančnejšimi frazami iz misije."
 			: `Prilagodi dolžino: naloga zahteva ${min}–${max} besed, tvoje besedilo jih ima ${words}.`,
+	};
+}
+
+// Vnaprej pripravljeni odgovori za klepet brez AI
+export function mockChat(
+	scenario: ChatScenario,
+	studentTurns: number,
+	finish: boolean,
+): ChatResult {
+	const replies = scenario.mockReplies;
+	const done = finish || studentTurns >= replies.length;
+	const reply =
+		finish && studentTurns < replies.length
+			? "No problem, thanks for the chat. Bye for now!"
+			: (replies[Math.min(studentTurns, replies.length) - 1] ??
+				replies[0]);
+	if (!done) return { reply, done: false };
+	const goalMet = studentTurns >= replies.length;
+	return {
+		reply,
+		done: true,
+		goalMet,
+		feedbackSl: {
+			registerSl:
+				scenario.register === "informal"
+					? "Ton je sproščen in prijazen, kar ustreza pogovoru s prijateljem."
+					: "Pazi, da ostaneš vljuden(-na): vljudne prošnje (Could you …?, I would like to …) so v tem pogovoru nujne.",
+			strategiesSl:
+				"Dobro je, da odgovarjaš na vprašanja. Poskusi tudi sam(a) postaviti vprašanje ali prositi za pojasnilo (Sorry, could you repeat that?).",
+			tipSl: goalMet
+				? "Naslednjič na koncu na kratko povzemi dogovor (So, just to confirm …)."
+				: "Najprej jasno povej, kaj želiš doseči, nato vprašaj po podrobnostih.",
+		},
 	};
 }

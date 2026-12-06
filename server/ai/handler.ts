@@ -1,11 +1,27 @@
+import { chatScenariosById } from "../../src/data/chat-scenarios.ts";
 import {
+	MAX_CHAT_STUDENT_TURNS,
+	parseChatRequest,
+	parseChatResult,
 	parseFeedbackRequest,
 	parseFeedbackResult,
+	type ChatResponse,
 	type FeedbackResponse,
 } from "../../src/models/ai.ts";
-import { mockFeedback } from "./mock.ts";
-import { feedbackSystemPrompt, feedbackUserMessage } from "./prompts.ts";
-import { ProviderError, requestJson, type AiConfig } from "./provider.ts";
+import { mockChat, mockFeedback } from "./mock.ts";
+import {
+	chatStatusNote,
+	chatSystemPrompt,
+	feedbackSystemPrompt,
+	feedbackUserMessage,
+	wrapStudentText,
+} from "./prompts.ts";
+import {
+	ProviderError,
+	requestJson,
+	type AiConfig,
+	type ProviderMessage,
+} from "./provider.ts";
 
 export interface HandlerResult {
 	status: number;
@@ -68,6 +84,57 @@ export async function handleFeedback(
 	}
 }
 
+export async function handleChat(
+	body: unknown,
+	deps: HandlerDeps,
+): Promise<HandlerResult> {
+	const check = parseChatRequest(body);
+	if (!check.ok) return { status: 400, body: { error: check.error } };
+	const request = check.value;
+	const scenario = chatScenariosById.get(request.scenarioId);
+	if (!scenario) return { status: 400, body: { error: "Neznan scenarij." } };
+	const studentTurns = request.messages.filter(
+		(message) => message.role === "user",
+	).length;
+	const mustEnd =
+		Boolean(request.finish) || studentTurns >= MAX_CHAT_STUDENT_TURNS;
+	if (!deps.config) {
+		const response: ChatResponse = {
+			mock: true,
+			...mockChat(scenario, studentTurns, Boolean(request.finish)),
+		};
+		return { status: 200, body: response };
+	}
+	const messages: ProviderMessage[] = [
+		{ role: "system", content: chatSystemPrompt(scenario) },
+		{ role: "assistant", content: scenario.openingLine },
+		...request.messages.map((message) =>
+			message.role === "user"
+				? {
+						role: "user" as const,
+						content: wrapStudentText(message.content),
+					}
+				: { role: "assistant" as const, content: message.content },
+		),
+		{ role: "system", content: chatStatusNote(studentTurns, mustEnd) },
+	];
+	try {
+		const result = await requestJson(
+			deps.config,
+			messages,
+			(value) => {
+				const parsed = parseChatResult(value);
+				return parsed && (!mustEnd || parsed.done) ? parsed : null;
+			},
+			deps.fetchImpl,
+		);
+		const response: ChatResponse = { mock: false, ...result };
+		return { status: 200, body: response };
+	} catch (error) {
+		return providerError(error);
+	}
+}
+
 export type Route = (
 	body: unknown,
 	deps: HandlerDeps,
@@ -75,6 +142,5 @@ export type Route = (
 
 export const ROUTES: Record<string, Route> = {
 	"/api/ai/feedback": handleFeedback,
+	"/api/ai/chat": handleChat,
 };
-
-export { providerError };
