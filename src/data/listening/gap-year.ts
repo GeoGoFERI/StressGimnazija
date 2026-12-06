@@ -3,19 +3,21 @@ import type { Recording } from "../../models/listening";
 export const gapYear: Recording = {
 	id: "gap-year",
 	title: "Careers Corner: Chloe's gap year",
+	formatSl: "Intervju",
 	accentLabelSl: "avstralski in britanski naglas",
 	speakers: {
 		hughes: {
 			displayName: "Mr Hughes",
 			roleSl: "karierni svetovalec",
 			accentSl: "britanski naglas",
-			voiceId: "",
+			voiceId: "onwK4e9ZLuTAKqWW03F9",
 		},
 		chloe: {
 			displayName: "Chloe",
 			roleSl: "študentka",
 			accentSl: "avstralski naglas",
-			voiceId: "",
+			voiceId: "cgSgspJ2msm6clMCkdW9",
+			voiceAccentSl: "ameriški",
 		},
 	},
 	lines: [

@@ -3,19 +3,21 @@ import type { Recording } from "../../models/listening";
 export const healthRadio: Recording = {
 	id: "health-radio",
 	title: "Morning Check-Up: Why are teenagers always tired?",
+	formatSl: "Radijski intervju",
 	accentLabelSl: "ameriški in indijski naglas",
 	speakers: {
 		dana: {
 			displayName: "Dana",
 			roleSl: "voditeljica oddaje",
 			accentSl: "ameriški naglas",
-			voiceId: "",
+			voiceId: "EXAVITQu4vr4xnSDxMaL",
 		},
 		priya: {
 			displayName: "Dr Priya Nair",
 			roleSl: "raziskovalka spanja",
 			accentSl: "indijska angleščina",
-			voiceId: "",
+			voiceId: "pFZP5JQG7iQjIQuC4Bku",
+			voiceAccentSl: "britanski",
 		},
 	},
 	lines: [

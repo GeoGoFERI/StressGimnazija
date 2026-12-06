@@ -3,19 +3,22 @@ import type { Recording } from "../../models/listening";
 export const yearAbroad: Recording = {
 	id: "year-abroad",
 	title: "Flatmates: Lucía's first presentation",
+	formatSl: "Pogovor",
 	accentLabelSl: "španski in škotski naglas",
 	speakers: {
 		callum: {
 			displayName: "Callum",
 			roleSl: "sostanovalec",
 			accentSl: "škotski naglas",
-			voiceId: "",
+			voiceId: "IKne3meq5aSn9XLyUdCD",
+			voiceAccentSl: "avstralski",
 		},
 		lucia: {
 			displayName: "Lucía",
 			roleSl: "študentka na izmenjavi Erasmus",
 			accentSl: "španska govorka angleščine (ni rojena govorka)",
-			voiceId: "",
+			voiceId: "FGY2WhTYpPnrIDTdsKH5",
+			voiceAccentSl: "ameriški",
 		},
 	},
 	lines: [

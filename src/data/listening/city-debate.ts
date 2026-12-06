@@ -3,6 +3,7 @@ import type { Recording } from "../../models/listening";
 export const cityDebate: Recording = {
 	id: "city-debate",
 	title: "Street Talk: Car-free Saturdays",
+	formatSl: "Radijska ulična razprava",
 	accentLabelSl: "irski in nemški naglas",
 	noise: "cafe",
 	speakers: {
@@ -10,13 +11,15 @@ export const cityDebate: Recording = {
 			displayName: "Siobhán",
 			roleSl: "voditeljica radijske oddaje",
 			accentSl: "irski naglas",
-			voiceId: "",
+			voiceId: "Xb7hH8MSUJpSbSDYk0k2",
+			voiceAccentSl: "britanski",
 		},
 		jonas: {
 			displayName: "Jonas",
 			roleSl: "lastnik kavarne",
 			accentSl: "nemški govorec angleščine (ni rojeni govorec)",
-			voiceId: "",
+			voiceId: "JBFqnCBsd6RMkjVDRZzb",
+			voiceAccentSl: "britanski",
 		},
 	},
 	lines: [

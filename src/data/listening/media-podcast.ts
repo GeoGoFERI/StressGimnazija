@@ -3,19 +3,20 @@ import type { Recording } from "../../models/listening";
 export const mediaPodcast: Recording = {
 	id: "media-podcast",
 	title: "Signal and Noise: Why does my feed know me so well?",
+	formatSl: "Podkast",
 	accentLabelSl: "britanski in ameriški naglas",
 	speakers: {
 		hannah: {
 			displayName: "Hannah",
 			roleSl: "voditeljica podkasta",
 			accentSl: "britanski naglas",
-			voiceId: "",
+			voiceId: "Xb7hH8MSUJpSbSDYk0k2",
 		},
 		marcus: {
 			displayName: "Marcus",
 			roleSl: "voditelj podkasta",
 			accentSl: "ameriški naglas",
-			voiceId: "",
+			voiceId: "iP95p4xoKVk53GoZ742B",
 		},
 	},
 	lines: [
