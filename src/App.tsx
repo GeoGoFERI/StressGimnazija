@@ -17,6 +17,7 @@ import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/footer/Footer";
 import AuthPage, { type AuthFormValues } from "./pages/auth/AuthPage";
 import "./pages/auth/AuthPage.css";
+import ChatPage from "./pages/chat/ChatPage";
 import MissionPage from "./pages/mission/MissionPage";
 import StepRoute from "./pages/mission/StepRoute";
 import MissionMap from "./pages/missions/MissionMap";
@@ -27,6 +28,7 @@ import WeeklyPhraseCard from "./components/weekly-phrase/WeeklyPhraseCard";
 import EditProfile from "./pages/profile/EditProfile";
 import Profile from "./pages/profile/Profile";
 import Rewards from "./pages/rewards/Rewards";
+import { chatScenarios } from "./data/chat-scenarios";
 import { missionsById } from "./data/missions";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
@@ -114,6 +116,10 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 				<Route
 					path="/napredek"
 					element={user && <ProgressPage user={user} />}
+				/>
+				<Route
+					path="/klepet/:scenarioId"
+					element={<ChatPage key={user?.id} />}
 				/>
 				<Route path="/nagrade" element={<Rewards />} />
 				<Route
@@ -237,11 +243,20 @@ function MissionRoute() {
 	const { user } = useProgress();
 	const mission = missionsById.get(missionId);
 	if (!mission) return <Navigate to="/" replace />;
+	const scenario = chatScenarios.find(
+		(candidate) => candidate.missionId === mission.id,
+	);
 	return (
 		<MissionPage
 			key={missionId}
 			mission={mission}
 			progress={user?.missionProgress[mission.id]}
+			bonus={
+				scenario && {
+					scenarioId: scenario.id,
+					label: scenario.titleSl,
+				}
+			}
 		/>
 	);
 }
