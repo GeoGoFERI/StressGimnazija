@@ -1,0 +1,193 @@
+.player {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px 18px;
+	border-radius: 20px;
+	background: var(--night);
+	color: #ffffff;
+}
+
+.player__format {
+	margin: 0;
+	color: #c9dcee;
+	font-size: 14px;
+}
+
+.player__title {
+	margin: 0;
+	font-size: 20px;
+	line-height: 1.2;
+}
+
+.player__missing {
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: rgb(255 255 255 / 0.12);
+	font-size: 15px;
+}
+
+.player__bars {
+	display: flex;
+	align-items: flex-end;
+	gap: 3px;
+	height: 44px;
+}
+
+.player__bar {
+	flex: 1;
+	border-radius: 2px;
+	background: var(--night-soft);
+}
+
+.player__bar--done {
+	background: var(--sun);
+}
+
+.player__controls {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.player__play {
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: var(--sun);
+	color: var(--ink);
+	cursor: pointer;
+}
+
+.player__play:disabled {
+	background: #3a6290;
+	color: #c9dcee;
+	cursor: not-allowed;
+}
+
+.player__play:focus-visible,
+.player__mode:focus-visible {
+	outline: 3px solid #ffffff;
+	outline-offset: 3px;
+}
+
+.player__time {
+	flex: 1;
+	font-size: 15px;
+	font-variant-numeric: tabular-nums;
+}
+
+.player__mode {
+	min-height: 36px;
+	padding: 6px 12px;
+	border: none;
+	border-radius: 999px;
+	background: var(--sun);
+	color: var(--ink);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.player__mode:disabled {
+	cursor: default;
+}
+
+.speakers {
+	margin-top: 12px;
+	padding: 14px 16px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--paper);
+}
+
+.speakers h2 {
+	margin: 0 0 10px;
+	font-size: 16px;
+}
+
+.speakers ul {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.speakers li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.speakers li div {
+	display: flex;
+	flex-direction: column;
+}
+
+.speakers li span:not(.speakers__avatar) {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.speakers__avatar {
+	flex-shrink: 0;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	font-weight: 700;
+}
+
+.speakers__avatar--0 {
+	background: var(--sea-soft);
+	color: var(--night);
+}
+
+.speakers__avatar--1 {
+	background: var(--sun-soft);
+	color: var(--ink);
+}
+
+.speakers__note {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 12px 0 0;
+	padding-top: 10px;
+	border-top: 1px solid var(--bg);
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.speakers__slow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	font-size: 15px;
+}
+
+.speakers__slow input {
+	width: 20px;
+	height: 20px;
+}
+
+.transcript {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 15px;
+	line-height: 1.5;
+}
