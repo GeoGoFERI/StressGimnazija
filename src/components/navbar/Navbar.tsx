@@ -9,6 +9,7 @@ const LINKS = [
 	{ to: "/", label: "Misije" },
 	{ to: "/ponavljanje", label: "Ponavljanje" },
 	{ to: "/napredek", label: "Napredek" },
+	{ to: "/matura", label: "Matura" },
 	{ to: "/nagrade", label: "Nagrade" },
 ];
 

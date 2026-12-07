@@ -18,6 +18,7 @@ import Footer from "./components/footer/Footer";
 import AuthPage, { type AuthFormValues } from "./pages/auth/AuthPage";
 import "./pages/auth/AuthPage.css";
 import ChatPage from "./pages/chat/ChatPage";
+import MaturaMockPage from "./pages/matura/MaturaMockPage";
 import MissionPage from "./pages/mission/MissionPage";
 import StepRoute from "./pages/mission/StepRoute";
 import MissionMap from "./pages/missions/MissionMap";
@@ -116,6 +117,12 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 				<Route
 					path="/napredek"
 					element={user && <ProgressPage user={user} />}
+				/>
+				<Route
+					path="/matura"
+					element={
+						user && <MaturaMockPage key={user.id} user={user} />
+					}
 				/>
 				<Route
 					path="/klepet/:scenarioId"
