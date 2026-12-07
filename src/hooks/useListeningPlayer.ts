@@ -170,3 +170,14 @@ export function useListeningPlayer(recording: Recording, rate: number) {
 
 	return { status, playing, active, plays, toggle, total, position };
 }
+
+// Ali je prva replika posnetka na voljo (brez predvajanja)
+export function probeRecording(recordingId: string): Promise<boolean> {
+	return new Promise((resolve) => {
+		const audio = new Audio();
+		audio.preload = "metadata";
+		audio.addEventListener("loadedmetadata", () => resolve(true));
+		audio.addEventListener("error", () => resolve(false));
+		audio.src = lineUrl(recordingId, 0);
+	});
+}
