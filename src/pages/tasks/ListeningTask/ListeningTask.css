@@ -1,0 +1,29 @@
+.listening-task__hint {
+	margin: 10px 0 0;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.listening-task__fallback {
+	margin-top: 12px;
+}
+
+.listening-task__fallback h2 {
+	margin: 0 0 8px;
+	font-size: 16px;
+}
+
+.listening-task__questions {
+	margin: 20px 0 10px;
+	font-size: 20px;
+}
+
+.listening-task__transcript {
+	margin-top: 14px;
+}
+
+.listening-task__transcript summary {
+	margin-bottom: 8px;
+	font-weight: 700;
+	cursor: pointer;
+}

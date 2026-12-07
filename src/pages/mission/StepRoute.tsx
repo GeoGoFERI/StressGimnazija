@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import StepResult from "../../components/task/StepResult";
-import TaskHeader from "../../components/task/TaskHeader";
 import { missionsById } from "../../data/missions";
 import { getNextStep } from "../../game/mastery";
 import { useProgress } from "../../hooks/useProgress";
 import type { Mission, MissionStep } from "../../models/mission";
 import type { StepAttempt } from "../../services/progress";
 import LinkersTask from "../tasks/LinkersTask/LinkersTask";
+import ListeningTask from "../tasks/ListeningTask/ListeningTask";
 import MediationTask from "../tasks/MediationTask/MediationTask";
 import PhrasesTask from "../tasks/PhrasesTask/PhrasesTask";
 import ReadingTask from "../tasks/ReadingTask/ReadingTask";
@@ -29,6 +29,8 @@ function StepView({ mission, step, onFinish, onBack }: StepViewProps) {
 	switch (task.type) {
 		case "reading":
 			return <ReadingTask {...common} task={task} />;
+		case "listening":
+			return <ListeningTask {...common} task={task} />;
 		case "phrases":
 			return <PhrasesTask {...common} task={task} />;
 		case "useOfEnglish":
@@ -41,20 +43,6 @@ function StepView({ mission, step, onFinish, onBack }: StepViewProps) {
 			return <MediationTask {...common} task={task} />;
 		case "writing":
 			return <WritingTask {...common} task={task} />;
-		default:
-			return (
-				<main className="task">
-					<TaskHeader
-						title={step.labelSl}
-						done={0}
-						total={1}
-						onBack={onBack}
-					/>
-					<section className="task-card">
-						<p>Ta korak bo kmalu na voljo.</p>
-					</section>
-				</main>
-			);
 	}
 }
 
