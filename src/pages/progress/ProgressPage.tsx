@@ -19,6 +19,15 @@ import { plural } from "../../utils/plural";
 import Radar from "./Radar";
 import "./ProgressPage.css";
 
+// Tožilnik za gumb »Vadi …«
+const STRAND_ACCUSATIVE: Record<Strand, string> = {
+	sprejemanje: "sprejemanje",
+	tvorjenje: "tvorjenje",
+	interakcija: "interakcijo",
+	posredovanje: "posredovanje",
+	jezik: "jezik",
+};
+
 // Kratek nasvet za najšibkejše področje
 const STRAND_TIPS: Record<Strand, string> = {
 	sprejemanje:
@@ -151,7 +160,7 @@ function ProgressPage({ user }: { user: User }) {
 								)
 							}
 						>
-							Vadi {STRAND_LABELS[weakest.strand].toLowerCase()} ·{" "}
+							Vadi {STRAND_ACCUSATIVE[weakest.strand]} ·{" "}
 							{practice.step.minutes} min
 						</button>
 					) : (
