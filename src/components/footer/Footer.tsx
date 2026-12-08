@@ -5,7 +5,9 @@ function Footer() {
 		<footer className="footer">
 			<p className="footer__about">
 				<strong>Stress · 2026</strong>
-				<span>Študentski projekt za učenje angleščine.</span>
+				<span>
+					Študentski projekt za pripravo na maturo iz angleščine.
+				</span>
 			</p>
 
 			<ul className="footer__credits" aria-label="Viri in zahvale">
@@ -36,7 +38,31 @@ function Footer() {
 						rel="noopener noreferrer"
 					>
 						ElevenLabs
+					</a>{" "}
+					(brezplačni paket, nekomercialna raba)
+				</li>
+
+				<li>
+					AI povratne informacije:{" "}
+					<a
+						href="https://groq.com/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Groq
 					</a>
+				</li>
+
+				<li>
+					Učni načrt: Tuji jezik – angleščina, gimnazija (
+					<a
+						href="https://www.uradni-list.si/files/RS_-2025-084-02968-OB~P001-0000.PDF"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						sprejet 2025
+					</a>
+					)
 				</li>
 
 				<li>

@@ -2,170 +2,186 @@
   <img src="images/tobi.svg" alt="Tobi the turtle" width="140">
 </p>
 
-# Stress 🐢
+# Stress 🐢 – gimnazija
 
-Stress is a web application that helps Slovenian primary-school pupils,
-particularly around Grade 4, learn English through vocabulary games and
-listening activities.
+Stress is a web application that helps Slovenian gimnazija students (ages 15–19)
+prepare for the English matura, from B1 through B2 to C1. It follows the five
+strands of the 2025 gimnazija English curriculum: _sprejemanje_, _tvorjenje_,
+_interakcija_, _posredovanje_ and _jezik_.
 
-Learners explore lessons with Tobi the turtle, track their progress,
-and earn rewards to personalize their experience.
+The interface is in Slovenian; all learning content is in English. Tobi the
+turtle appears only as a small accent for streaks, rewards and tips.
+
+This is a private academic project. It is not released, deployed or commercial,
+and it runs locally on Firebase emulators.
 
 <p align="center">
-  <img src="images/roadmap.png" alt="Stress app screenshot" width="700">
+  <img src="screenshots/1-mission.png" alt="Mission screen" width="260">
+  <img src="screenshots/5-progress.png" alt="Progress radar" width="260">
+  <img src="screenshots/4-writing.png" alt="AI writing coach" width="260">
 </p>
 
 ## ✨ Features
 
-- 🗺️ **Learning roadmap:** 12 lessons with 8 vocabulary words each.
-- 🎮 **Four activities in every lesson:**
-    - **Match:** connect English words with their meanings.
-    - **Memory:** match words and pictures in a memory game.
-    - **Listening:** listen to a word and select the matching picture.
-    - **Fill in the Blank:** complete missing words.
-- 📅 **Word of the week:** 52 weekly seasonal vocabulary entries with short
-  usage examples.
-- 🔊 **Pronunciation audio:** AI-generated pronunciations for the vocabulary
-  used in the app.
-- ⭐ **Results and progress:** feedback after activities and star-based lesson
-  results. Match, Listening, and Fill in the Blank award 1–3 stars based on
-  mistakes; these results are averaged to determine the lesson's stars.
-  Memory does not contribute to the star rating. Learners can earn up to
-  36 lesson stars in total.
-- 🐾 **Profiles and avatars:** email-linked profiles with a choice of more than
-  15 animal-themed avatars. Some are available immediately, while others
-  unlock through collected stars.
-- 🐚 **Rewards and store:** learners earn seashells by completing lessons and
-  can spend them on app themes and avatar decorations.
+- 🗺️ **13 missions** grouped by band (B1, B2, C1), one theme each. Missions
+  unlock in order. Each mission is a 15–20 minute flow:
+  **Beri → Poslušaj → Fraze → Vaja → Posreduj → Piši**.
+    - **Beri:** an original article with True/False/Not given and multiple-choice
+      questions; key phrases are highlighted.
+    - **Poslušaj:** five missions have a recorded podcast, interview or
+      conversation with speakers of different accents. Matura mode allows two
+      plays; practice mode allows unlimited plays, 0.9× speed and a transcript.
+    - **Fraze:** collocations, phrasal verbs, idioms, word families and
+      register pairs on cards (»Še vadim« / »Znam«), then a phrase–definition
+      matching game.
+    - **Vaja:** use of English (word formation, open and multiple-choice cloze),
+      register rewriting, or linkers, depending on the mission.
+    - **Posreduj:** mediation – explain an English notice to a Slovenian reader.
+    - **Piši** (optional): the AI writing coach marks the text like the matura
+      (content, organisation, vocabulary, accuracy) and shows corrections inline.
+- 💬 **Bonus: pogovor** – AI role-play chats on missions 5, 6, 9 and 12.
+- 🔁 **Spaced review** – missed phrases come back after 0, 1, 3 and 7 days;
+  a daily streak counts days with any mission step or review.
+- 📈 **Progress** – mastery per curriculum strand on a radar, the weakest
+  strand with a »Vadi …« shortcut, and a predicted matura band (an estimate
+  from in-app practice, not an official grade).
+- ⏱️ **Matura vadba** – a 35-minute mixed set (reading, use of English and
+  listening) with a per-part score report; the last five attempts are kept
+  in the browser.
+- 🐚 **Rewards** – shells per step and per completed mission, a shop with
+  themes, frames and Tobi outfits, and avatars unlocked by completed missions.
+- 📅 **Phrase of the week** on the mission map.
 
 ## 🛠️ Technology stack
 
-- React
-- Vite
-- TypeScript
-- CSS
-- Firebase Authentication
-- Cloud Firestore
+- React, Vite, TypeScript, CSS
+- Firebase Authentication and Cloud Firestore (local emulators)
+- Vitest for unit tests and content validation
+- A Vite dev-server middleware (`server/ai/`) for the AI features
+- ElevenLabs text-to-speech for recorded audio
 
 ## 🚀 Development
 
-Requires Node.js 24, npm 11, and Java 21.
+Requires Node.js 22 or newer, npm, and Java 21.
 
 ```sh
 npm ci       # once after cloning, or when dependencies change
 npm run dev
 ```
 
-This starts Auth and Firestore emulators, creates the test user, and starts
-the app in one terminal. Stop with Ctrl+C; emulator data is saved for next time.
+This starts the Auth and Firestore emulators, creates the test user, and starts
+the app. Stop with Ctrl+C; emulator data is saved for next time.
 
 - **Test user:** `test@example.com` / `test-password`
 - **Emulator UI:** http://127.0.0.1:4000
 - **Reset data:** stop the app and delete `.firebase/emulator-data/`.
+- **App only (emulators already running):** `npm run dev:app`
 
-### 🔥 Firebase environment
+### 🔑 `.env.local`
 
-`.env.development` selects local emulators; `.env.production` selects live
-Firebase.
+`.env.local` is gitignored. All keys are optional; copy `.env.example` to start.
 
-To override either, set `VITE_USE_FIREBASE_EMULATORS=true` (local) or `false`
-(live) in `.env.local`, then restart Vite or rebuild.
+| Key                           | Purpose                                                                                       |
+| ----------------------------- | --------------------------------------------------------------------------------------------- |
+| `AI_API_KEY`                  | Key for an OpenAI-compatible chat API (Groq by default). Without it the AI runs in mock mode. |
+| `AI_BASE_URL`                 | API base URL. Default `https://api.groq.com/openai/v1`.                                       |
+| `AI_MODEL`                    | Model name. Default `openai/gpt-oss-120b`.                                                    |
+| `ELEVENLABS_API_KEY`          | Only needed to (re)generate audio. Without recordings, listening falls back to transcripts.   |
+| `VITE_UNLOCK_ALL`             | `true` unlocks every mission and step, for demos.                                             |
+| `VITE_USE_FIREBASE_EMULATORS` | Overrides `.env.development` / `.env.production`.                                             |
 
-To run just the app without starting emulators:
+The `AI_*` and `ELEVENLABS_*` keys are read only on the server side (Vite
+middleware and Node scripts). Never prefix them with `VITE_`, which would put
+them in the client bundle.
 
-```sh
-npm run dev:app
-```
+### 🤖 AI writing coach and chat
+
+The Vite dev server (and `vite preview`) serves `POST /api/ai/feedback` and
+`POST /api/ai/chat` (JSON, ≤ 16 KB, 20 requests a minute). Student text is sent
+inside `<student_text>` tags and the system prompt tells the model to ignore
+instructions in it; request bodies are never logged.
+
+**Mock mode:** without `AI_API_KEY`, both endpoints answer with realistic canned
+responses marked `mock: true`, and the UI shows »Primer povratne informacije
+(AI ni nastavljen)«. Mock results are not saved toward mastery.
+
+Use sample texts only – never real students' writing. Sample essays for testing
+are in `server/ai/fixtures/`.
 
 ### 🎧 Recorded audio
 
-All speech uses local [ElevenLabs](https://elevenlabs.io) recordings. Set `ELEVENLABS_API_KEY` in `.env.local`, then run:
+Recordings are generated with [ElevenLabs](https://elevenlabs.io) and committed in
+`public/audio/`. Each script only generates missing files, prints the exact
+number of characters before spending any, and stores the settings of each file
+in `scripts/audio-manifest.json`.
 
 ```sh
-npm run audio:generate
+npm run audio:listening:check            # listening lines: missing/outdated + total characters
+npm run audio:listening                  # generate missing listening lines
+npm run audio:listening -- --recording city-debate --force
+node scripts/generate-listening.mjs --list-voices irish   # find voices (no characters spent)
+
+npm run audio:check                      # phrase pronunciations
+npm run audio:generate                   # generate missing phrase audio (all: --all --force)
+
+npm run audio:ambience                   # synthesise public/audio/ambience/cafe.wav (no API)
+npm run audio:feedback                   # synthesise UI feedback sounds (no API)
 ```
 
-Only missing recordings are generated. To replace existing recordings, use
-`npm run audio:generate -- --word red --force`,
-`npm run audio:generate -- --sentence colours/colours-1 --force`, or `--all --force`.
-Without `--force`, `--word` and `--sentence` also let you generate a single missing
-recording. The default checks/generates both vocabulary and grammar recordings.
-Change `VOICE_ID` near the top of `scripts/generate-audio.mjs` to switch voices.
-
-`npm run audio:check` reports missing recordings or changes to the text, voice,
-or model without calling the API (exit status 1 if anything needs updating).
-The settings for each recording are saved in `scripts/audio-manifest.json`.
+Listening scripts live in `src/data/listening/` (one file per recording, with a
+`voiceId` per speaker). Both ElevenLabs scripts refuse to exceed 9,500
+characters in total. Phrase cards without a recording fall back to the browser's
+speech synthesis (`en-GB`).
 
 ### ✅ Checks
 
-- `npm run check` - formatting, linting, and build.
-- `npm run format` - format files.
+- `npm test` – unit tests (scoring, mastery, review, matura, AI guards) and the
+  content validator for all missions (`src/data/missions/validate.test.ts`).
+- `npm run check` – formatting, linting, tests and build.
+- `npm run format` – format files.
 
 ## 🔗 Sources and acknowledgements
 
-Third-party assets remain subject to their respective licenses and terms.
-The references below do not imply endorsement by their authors or publishers.
+Third-party assets and services remain subject to their respective licenses and
+terms. The references below do not imply endorsement by their authors or
+publishers. All learning texts, dialogues and questions were written for this
+project.
 
-### Atkinson Hyperlegible - font
+### Curriculum
 
-The application uses
-[Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible?preview.script=Latn),
-a typeface developed for the Braille Institute with an emphasis on
-distinguishing letterforms and improving readability.
+- **Učni načrt: Tuji jezik – angleščina (splošna, klasična in strokovna
+  gimnazija),** adopted by the Strokovni svet RS za splošno izobraževanje on
+  22 May 2025, in use from 2026/27. Listed in
+  [Uradni list RS 84/2025](https://www.uradni-list.si/files/RS_-2025-084-02968-OB~P001-0000.PDF).
+  The curriculum itself is published on the ministry's eportal.
+
+### ElevenLabs – recorded audio
+
+Listening recordings and phrase pronunciations were generated with
+[ElevenLabs](https://elevenlabs.io/) text-to-speech on the free plan, for
+non-commercial use with attribution.
+
+### Groq – AI feedback and chat
+
+When an API key is set, the writing coach and the role-play chats use the
+[Groq](https://groq.com/) API (free tier, model `openai/gpt-oss-120b`) through an
+OpenAI-compatible endpoint.
+
+### Atkinson Hyperlegible – font
+
+[Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible),
+a typeface developed for the Braille Institute.
 
 - **Source:** Google Fonts.
 - **License:** SIL Open Font License 1.1.
 - **Project and license information:**
   [Atkinson Hyperlegible font project](https://github.com/googlefonts/atkinson-hyperlegible).
 
-### OpenMoji - emoji illustrations and icons
+### OpenMoji – emoji illustrations and icons
 
-Most emoji illustrations and icons used in the application are from
-[OpenMoji](https://openmoji.org/), an open-source emoji project.
+Emoji illustrations and icons are from [OpenMoji](https://openmoji.org/).
 
 - **Credit:** OpenMoji contributors.
 - **License:**
   [Creative Commons Attribution-ShareAlike 4.0 International
   (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
-
-### ElevenLabs - generated pronunciation audio
-
-Word-pronunciation audio was generated using
-[ElevenLabs](https://elevenlabs.io/) text-to-speech technology.
-
-### 📚 Learning-content and design references
-
-The following sources informed vocabulary selection, lesson planning, and
-child-focused interface design. The app is not a complete official curriculum.
-
-<details>
-<summary>View learning-content and UX/UI references</summary>
-
-#### Learning content
-
-- **Cambridge Assessment English:** [Pre A1 Starters word list (2018)](https://www.cambridgeenglish.org/images/351849-pre-a1-starters-word-list-2018.pdf).
-- **Eurydice:** [Poučevanje in učenje v osnovnošolskem izobraževanju (2026)](https://eurydice.eacea.ec.europa.eu/sl/eurypedia/slovenia/poucevanje-ucenje-v-osnovnosolskem-izobrazevanju).
-- **Slovenian national curricula:**
-  [Tuji jezik v 1. razredu (2024)](https://www.gov.si/assets/ministrstva/MVI/Dokumenti/Osnovna-sola/Ucni-nacrti/obvezni/TUJI-JEZIK-V-1.-RAZREDU-2024.pdf);
-  [Tuji jezik v 2. in 3. razredu (2013)](https://www.gov.si/assets/ministrstva/MVI/Dokumenti/Osnovna-sola/Ucni-nacrti/obvezni/UN_TJ_2._in_3._razred_OS.pdf);
-  [Tuji jezik – angleščina (2025)](https://www.gov.si/assets/ministrstva/MVI/Dokumenti/Osnovna-sola/Ucni-nacrti/Ucni-nacrti/2025/UN_OS/Ucni_nacrt_tuji_jezik_-_anglescina_2025.pdf);
-  [Didaktična priporočila (2025)](https://www.gov.si/assets/ministrstva/MVI/Dokumenti/Osnovna-sola/Ucni-nacrti/Ucni-nacrti/2025/UN_OS/Didakticna_priporocila_k_ucnemu_nacrtu_tuji_jezik_anglescina_2025.pdf).
-- **Mladinska knjiga - annual teaching plans:**
-  [Rainbow Bridge 2](https://mladinska-knjiga.si/wp-content/uploads/2026/04/rainbow_bridge_2.pdf),
-  [Rainbow Bridge 3](https://mladinska-knjiga.si/wp-content/uploads/2026/04/rainbow_bridge_3_0.pdf),
-  [Rainbow Bridge 4](https://mladinska-knjiga.si/wp-content/uploads/2026/04/rainbow_bridge_4.pdf).
-
-#### UX/UI design
-
-- **Feifei Liu, Nielsen Norman Group:**
-  [Designing for kids: Cognitive considerations (2018)](https://www.nngroup.com/articles/kids-cognition/);
-  [Designing for children (2019, video)](https://www.nngroup.com/videos/designing-children/).
-- **Catalina Naranjo-Bock, UXmatters:**
-  [Typography in applications for children (2011)](https://www.uxmatters.com/mt/archives/2011/06/effective-use-of-typography-in-applications-for-children-3.php);
-  [Color and graphics for ages 7–14 (2011)](https://www.uxmatters.com/mt/archives/2011/12/effective-use-of-color-and-graphics-in-applications-for-children-part-ii-kids-7-to-14-years-of-age.php).
-- **Philip Osborne, UXmatters:**
-  [UX design for kids: Key design considerations (2020)](https://www.uxmatters.com/mt/archives/2020/01/ux-design-for-kids-key-design-considerations.php).
-- **Brian Livingston, InfoWorld:**
-  [Many Web sites aren’t designed well for kids (2002)](https://www.infoworld.com/article/2225267/many-web-sites-aren-t-designed-well-for-kids.html).
-
-</details>
