@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Phrase } from "../models/phrase";
+import { getSpokenPhrase, type Phrase } from "../models/phrase";
 
 // Izgovorjava fraze: posnetek iz public/audio/phrase/<id>.mp3, če obstaja,
 // sicer brskalnikov speechSynthesis z britansko angleščino.
@@ -19,9 +19,7 @@ export function usePhraseAudio() {
 			setPlayingId(undefined);
 			return;
 		}
-		const utterance = new SpeechSynthesisUtterance(
-			phrase.en.replace(/\(.*?\)/g, ""),
-		);
+		const utterance = new SpeechSynthesisUtterance(getSpokenPhrase(phrase));
 		utterance.lang = "en-GB";
 		utterance.rate = 0.9;
 		utterance.onend = () => setPlayingId(undefined);

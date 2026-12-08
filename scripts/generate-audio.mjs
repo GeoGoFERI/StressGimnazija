@@ -4,11 +4,13 @@ import { registerHooks } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { getGrammarAudioId } from "../src/utils/audio.ts";
 
-const VOICE_ID = "XrExE9yKIg1WjnnlVkGX";
+// Izgovorjava fraz: public/audio/phrase/<id>.mp3
+const VOICE_ID = "Xb7hH8MSUJpSbSDYk0k2"; // Alice, britanski naglas (kot en-GB nadomestek)
 const MODEL_ID = "eleven_v4";
 const OUTPUT_FORMAT = "mp3_44100_128";
+// Skupni proračun za vse posnetke v manifestu (fraze in slušni posnetki)
+const CHARACTER_BUDGET = 9500;
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const audioDirectory = path.join(projectRoot, "public/audio");
@@ -22,23 +24,18 @@ const sourceImports = registerHooks({
 		return nextResolve(specifier, context);
 	},
 });
-let words, lessons;
+let allPhrases, getSpokenPhrase;
 try {
-	({ words } = await import("../src/data/words.ts"));
-	({ lessons } = await import("../src/data/lessons/index.ts"));
+	({ allPhrases } = await import("../src/data/missions/index.ts"));
+	({ getSpokenPhrase } = await import("../src/models/phrase.ts"));
 } finally {
 	sourceImports.deregister();
 }
 
-const recordings = [
-	...words.map((word) => ({ id: word.id, text: word.en })),
-	...lessons.flatMap((lesson) =>
-		lesson.content.grammar.map((question) => ({
-			id: getGrammarAudioId(lesson.id, question.id),
-			text: question.sentence.replace("___", question.correctAnswer),
-		})),
-	),
-];
+const recordings = allPhrases.map((phrase) => ({
+	id: `phrase/${phrase.id}`,
+	text: getSpokenPhrase(phrase),
+}));
 
 function recordingSettings(recording) {
 	return {
@@ -75,44 +72,28 @@ async function generateAudio(recording, apiKey) {
 async function main() {
 	const { values } = parseArgs({
 		options: {
-			word: { type: "string" },
-			sentence: { type: "string" },
+			phrase: { type: "string" },
 			all: { type: "boolean" },
 			force: { type: "boolean" },
 			check: { type: "boolean" },
 		},
 	});
-	if (
-		[
-			values.word !== undefined,
-			values.sentence !== undefined,
-			values.all,
-		].filter(Boolean).length > 1
-	) {
+	if (values.phrase !== undefined && values.all) {
+		throw new Error("Use only one of --phrase <id> or --all.");
+	}
+	if (values.force && (values.check || (!values.phrase && !values.all))) {
 		throw new Error(
-			"Use only one of --word <id>, --sentence <lesson/question>, or --all.",
+			"Use --force with --phrase <id> or --all, without --check.",
 		);
 	}
-	if (
-		values.force &&
-		(values.check || (!values.word && !values.sentence && !values.all))
-	) {
-		throw new Error(
-			"Use --force with --word <id>, --sentence <lesson/question>, or --all, without --check.",
-		);
-	}
-	const selectedId =
-		values.word !== undefined
-			? values.word
-			: values.sentence !== undefined
-				? `grammar/${values.sentence}`
-				: undefined;
 	const selected =
-		selectedId !== undefined
-			? recordings.filter((recording) => recording.id === selectedId)
+		values.phrase !== undefined
+			? recordings.filter(
+					(recording) => recording.id === `phrase/${values.phrase}`,
+				)
 			: recordings;
 	if (selected.length === 0)
-		throw new Error(`Unknown recording: ${selectedId}`);
+		throw new Error(`Unknown phrase: ${values.phrase}`);
 
 	let manifest = {};
 	try {
@@ -140,10 +121,19 @@ async function main() {
 			}
 		}
 	}
+	const spent = Object.values(manifest).reduce(
+		(sum, entry) => sum + (entry.text?.length ?? 0),
+		0,
+	);
+	const pending = values.force ? selected : missing;
+	const characters = pending.reduce(
+		(sum, recording) => sum + recording.text.length,
+		0,
+	);
 
 	if (values.check) {
 		console.log(
-			`Recordings: ${selected.length - missing.length - outdated.length} up to date, ${outdated.length} outdated, ${missing.length} missing.`,
+			`Phrases: ${selected.length - missing.length - outdated.length} up to date, ${outdated.length} outdated, ${missing.length} missing.`,
 		);
 		if (missing.length)
 			console.log(
@@ -153,22 +143,27 @@ async function main() {
 			console.log(
 				`Outdated: ${outdated.map((recording) => recording.id).join(", ")}`,
 			);
+		console.log(
+			`Characters to generate: ${characters}; already in manifest: ${spent}; budget ${CHARACTER_BUDGET}.`,
+		);
 		if (missing.length || outdated.length) process.exitCode = 1;
 		return;
 	}
 	if (outdated.length && !values.force) {
 		console.log(
-			`Skipping ${outdated.length} outdated recordings. Replace them with --word <id> --force, --sentence <lesson/question> --force, or --all --force.`,
+			`Skipping ${outdated.length} outdated phrases. Replace them with --phrase <id> --force or --all --force.`,
 		);
 	}
-
-	const pending = values.force ? selected : missing;
-	const skipped = selected.length - pending.length;
 	if (pending.length === 0) {
 		console.log(
-			`Generated 0 recordings; skipped ${skipped} existing recordings.`,
+			`Generated 0 phrases; skipped ${selected.length} existing phrases.`,
 		);
 		return;
+	}
+	if (spent + characters > CHARACTER_BUDGET) {
+		throw new Error(
+			`Refusing to generate ${characters} characters: ${spent} already used, budget ${CHARACTER_BUDGET}.`,
+		);
 	}
 
 	const envFile = path.join(projectRoot, ".env.local");
@@ -179,12 +174,8 @@ async function main() {
 			"Set ELEVENLABS_API_KEY in .env.local or the environment.",
 		);
 
-	const characters = pending.reduce(
-		(sum, recording) => sum + recording.text.length,
-		0,
-	);
 	console.log(
-		`Generating ${pending.length} recordings (${characters} characters)...`,
+		`Generating ${pending.length} phrases (${characters} characters)...`,
 	);
 	let generated = 0;
 	for (const recording of pending) {
@@ -207,14 +198,12 @@ async function main() {
 			);
 		} catch (error) {
 			throw new Error(
-				`Failed to generate "${recording.id}" after ${generated} completed recordings: ${error.message}`,
+				`Failed to generate "${recording.id}" after ${generated} completed phrases: ${error.message}`,
 				{ cause: error },
 			);
 		}
 	}
-	console.log(
-		`Generated ${generated} recordings in public/audio; skipped ${skipped} existing recordings.`,
-	);
+	console.log(`Generated ${generated} phrases in public/audio/phrase.`);
 }
 
 main().catch((error) => {

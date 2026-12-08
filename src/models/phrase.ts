@@ -20,3 +20,15 @@ export interface Phrase {
 export function getPhraseForm(phrase: Phrase): string {
 	return phrase.form ?? phrase.en;
 }
+
+// Besedilo za izgovorjavo: brez oklepajev, okrajšave izpisane, puščica kot vejica
+export function getSpokenPhrase(phrase: Phrase): string {
+	return phrase.en
+		.replace(/\(.*?\)/g, " ")
+		.replace(/\bsb's\b/g, "somebody's")
+		.replace(/\bsb\b/g, "somebody")
+		.replace(/\bsth\b/g, "something")
+		.replace(/\s*→\s*/g, ", ")
+		.replace(/\s+/g, " ")
+		.trim();
+}
