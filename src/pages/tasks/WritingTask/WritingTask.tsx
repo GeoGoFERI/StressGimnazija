@@ -11,6 +11,7 @@ import { getPhraseForm, type Phrase } from "../../../models/phrase";
 import { WRITING_GENRE_LABELS } from "../../../models/task";
 import { AiError, getWritingFeedback } from "../../../services/ai";
 import { normalizeAnswer } from "../../../utils/answers";
+import { findSpan } from "../../../utils/spans";
 import type { TaskProps } from "../types";
 import "./WritingTask.css";
 
@@ -54,14 +55,19 @@ function CorrectedText({
 	const [open, setOpen] = useState<number | null>(null);
 	const parts: ReactNode[] = [];
 	let cursor = 0;
-	const placed = corrections
-		.map((correction, index) => ({
-			correction,
-			index,
-			at: text.indexOf(correction.original),
-		}))
-		.filter((entry) => entry.at >= 0)
-		.sort((a, b) => a.at - b.at);
+	// popravke postavimo po vrsti; vsak išče svoj odlomek za prejšnjim
+	const placed: { correction: Correction; index: number; at: number }[] = [];
+	const used = new Set<number>();
+	for (const [index, correction] of corrections.entries()) {
+		let at = findSpan(text, correction.original);
+		while (at >= 0 && used.has(at))
+			at = findSpan(text, correction.original, at + 1);
+		if (at >= 0) {
+			used.add(at);
+			placed.push({ correction, index, at });
+		}
+	}
+	placed.sort((a, b) => a.at - b.at);
 	for (const { correction, index, at } of placed) {
 		if (at < cursor) continue;
 		parts.push(text.slice(cursor, at));
